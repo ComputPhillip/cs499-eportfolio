@@ -1,11 +1,23 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Read the original game and all three enhanced versions."><title>Source code | Phillip Gooden</title>
-<link rel="stylesheet" href="styles.css"><script src="portfolio.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap">
-<div class="top"><a class="brand" href="index.html">Phillip Gooden</a><span class="course">Computer Science · Southern New Hampshire University</span></div>
-<nav aria-label="Portfolio"><a href="index.html">Self-assessment</a><a href="review.html">Code review</a><a href="software.html">Software design</a><a href="algorithms.html">Algorithms</a><a href="database.html">Databases</a><a href="downloads.html" aria-current="page">Files</a></nav></div></header>
-<main id="main"><h1>Source code</h1><p class="copy">Choose a version, then open a file to read the code or test alongside its narrative.</p><p><a href="#original">IT 450 original</a> · <a href="#software-design">Software design and engineering</a> · <a href="#algorithms">Algorithms and data structures</a> · <a href="#databases">Databases</a></p><section class="section" id="original"><h2>IT 450 original</h2><details id="original-checkers-txt"><summary>checkers.txt</summary><div class="excerpt"><a href="Code/Original/checkers.txt">Open this file</a><pre tabindex="0"><code>00WK
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Source code | Phillip Gooden</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <strong>Phillip Gooden · CS 499</strong>
+  <nav aria-label="Portfolio"><a href="index.html">Self-assessment</a> <a href="review.html">Code review</a> <a href="software.html">Software design</a> <a href="algorithms.html">Algorithms</a> <a href="database.html">Databases</a> <a href="downloads.html">Files</a></nav>
+</header>
+<main id="main">
+  <h1>Source code</h1>
+  <p class="links"><a href="#original">IT 450 original</a> <a href="#software-design">Software design</a> <a href="#algorithms">Algorithms</a> <a href="#databases">Databases</a></p>
+<section id="original"><h2>IT 450 original</h2>
+<details id="original-checkers-txt"><summary>checkers.txt</summary><a href="Code/Original/checkers.txt" aria-label="Raw checkers.txt">Raw file</a><pre tabindex="0"><code>00WK
 02WK
 11WK
 20WK
@@ -17,7 +29,8 @@
 60WK
 62WK
 71WK
-W</code></pre></div></details><details id="original-checkers-v24-py"><summary>Checkers_v24.py</summary><div class="excerpt"><a href="Code/Original/Checkers_v24.py">Open this file</a><pre tabindex="0"><code>from graphics import *
+W</code></pre></details>
+<details id="original-checkers-v24-py"><summary>Checkers_v24.py</summary><a href="Code/Original/Checkers_v24.py" aria-label="Raw Checkers_v24.py">Raw file</a><pre tabindex="0"><code>from graphics import *
 import sys
 from tkinter import messagebox as tkMessageBox
 #+-added to be able to select a random number from a range of numbers
@@ -152,7 +165,7 @@ class Checkers:
         
         #should implement the next part to pick at random from the remaining moves (does not do this)
         #performs the select and move action for the computer
-        m = randrange(0,len(s.moves))
+<span id="original-checkers-v24-py-L136">        m = randrange(0,len(s.moves))</span>
         if s.selectedTileAt == []:
             s.Action(s.moves[m][0],s.moves[m][1])
         s.Action(s.moves[m][2],s.moves[m][3])
@@ -571,7 +584,7 @@ class Checkers:
         s.tiles[X][Y] = Tile(s.win,X,Y,True,s.tiles[X][Y].pieceColour,s.tiles[X][Y].pieceRank)
         s.tiles[x][y] = Tile(s.win,x,y,isPiece=False)
         if X-x == 2 or X-x == -2:
-            if s.numColour(s.tiles[x+(X-x)/2][y+(Y-y)/2].pieceColour) == 1:
+<span id="original-checkers-v24-py-L555">            if s.numColour(s.tiles[x+(X-x)/2][y+(Y-y)/2].pieceColour) == 1:</span>
                 tkMessageBox.showinfo(&quot;Winner&quot;, str(s.tiles[X][Y].pieceColour) + &#x27; Wins!&#x27;)
                 #+-updated to allow another game to be played after a winner is declared
                 s.state = &#x27;CustomSetup&#x27;
@@ -721,7 +734,7 @@ class Checkers:
 #######
 # This Function Saves the game to be resumed later. Trace back --&gt; Requirement 1.6
 #######
-    def SaveSetupToFile(s):   #method writes the tiles array to file checkers.txt
+<span id="original-checkers-v24-py-L705">    def SaveSetupToFile(s):   #method writes the tiles array to file checkers.txt</span>
         # can have a dialog box to ask for the text file name to save to
         saveFile = open (&#x27;checkers.txt&#x27; , &#x27;w&#x27;) #opens file to write
         for i in range(s.BoardDimension):
@@ -858,8 +871,8 @@ def ExitGame(win):
     win.close()
     sys.exit()
     
-game = Checkers()
-</code></pre></div></details><details id="original-graphics-py"><summary>graphics.py</summary><div class="excerpt"><a href="Code/Original/graphics.py">Open this file</a><pre tabindex="0"><code># graphics.py
+game = Checkers()</code></pre></details>
+<details id="original-graphics-py"><summary>graphics.py</summary><a href="Code/Original/graphics.py" aria-label="Raw graphics.py">Raw file</a><pre tabindex="0"><code># graphics.py
 &quot;&quot;&quot;Simple object oriented graphics library  
 
 The library is designed to make it very easy for novice programmers to
@@ -1747,9 +1760,11 @@ def test():
     win.close()
 
 if __name__ == &quot;__main__&quot;:
-    test()
-</code></pre></div></details></section><section class="section" id="software-design"><h2>Software design and engineering</h2><details id="software-design-checkers---init---py"><summary>checkers/__init__.py</summary><div class="excerpt"><a href="Code/Software_Design/checkers/__init__.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Graphical checkers with independently testable game rules.&quot;&quot;&quot;
-</code></pre></div></details><details id="software-design-checkers-ai-py"><summary>checkers/ai.py</summary><div class="excerpt"><a href="Code/Software_Design/checkers/ai.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;A one-move heuristic opponent. No minimax or search enhancement yet.&quot;&quot;&quot;
+    test()</code></pre></details>
+</section>
+<section id="software-design"><h2>Software design</h2>
+<details id="software-design-checkers---init---py"><summary>checkers/__init__.py</summary><a href="Code/Software_Design/checkers/__init__.py" aria-label="Raw checkers/__init__.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Graphical checkers with independently testable game rules.&quot;&quot;&quot;</code></pre></details>
+<details id="software-design-checkers-ai-py"><summary>checkers/ai.py</summary><a href="Code/Software_Design/checkers/ai.py" aria-label="Raw checkers/ai.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;A one-move heuristic opponent. No minimax or search enhancement yet.&quot;&quot;&quot;
 from random import Random
 from .model import Game
 
@@ -1773,205 +1788,205 @@ def choose_move(game, rng=None):
                  move.start[1] != (0 if piece.color == &#x27;White&#x27; else 7))
         scores.append((score, move))
     best = max(score for score, _ in scores)
-    return rng.choice([move for score, move in scores if score == best])
-</code></pre></div></details><details id="software-design-checkers-app-py"><summary>checkers/app.py</summary><div class="excerpt"><a href="Code/Software_Design/checkers/app.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Event-driven controller; UI creation happens only inside main().&quot;&quot;&quot;
-import time
-import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
-from .model import Game, Piece
-from .view import BoardView
-from .ai import choose_move
-from . import storage
-
-
-class Application:
-    def __init__(self, root):
-        self.root = root
-        root.title(&#x27;Checkers | Graphics and Software Design&#x27;)
-        root.geometry(&#x27;960x760&#x27;)
-        root.minsize(720,560)
-        self.game = Game.standard()
-        self.selected = None
-        self.busy = False
-        self.editing = False
-        self.generation = 0
-        self.status = tk.StringVar()
-        self.opponent = tk.StringVar(value=&#x27;Computer Black&#x27;)
-        self.place = tk.StringVar(value=&#x27;White Pawn&#x27;)
-        self.setup_turn = tk.StringVar(value=&#x27;White&#x27;)
-        header = ttk.Frame(root, padding=(18,14))
-        header.pack(fill=&#x27;x&#x27;)
-        ttk.Label(header, text=&#x27;CHECKERS&#x27;, font=(&#x27;Segoe UI&#x27;,20,&#x27;bold&#x27;)).pack(side=&#x27;left&#x27;)
-        ttk.Label(header, text=&#x27;Select a piece, then a highlighted destination.&#x27;).pack(side=&#x27;right&#x27;)
-        toolbar = ttk.Frame(root, padding=(18,0,18,10))
-        toolbar.pack(fill=&#x27;x&#x27;)
-        for label, command in [(&#x27;New game&#x27;, self.new_game),(&#x27;Custom setup&#x27;, self.custom),
-                               (&#x27;Start position&#x27;, self.start),(&#x27;Load&#x27;, self.load),(&#x27;Save&#x27;, self.save),(&#x27;Resign&#x27;, self.resign)]:
-            ttk.Button(toolbar,text=label,command=command).pack(side=&#x27;left&#x27;,padx=(0,6))
-        settings = ttk.Frame(root,padding=(18,0,18,8))
-        settings.pack(fill=&#x27;x&#x27;)
-        choice=ttk.Combobox(settings,textvariable=self.opponent,state=&#x27;readonly&#x27;,width=19,
-                            values=(&#x27;Two players&#x27;,&#x27;Computer Black&#x27;,&#x27;Computer White&#x27;))
-        choice.pack(side=&#x27;left&#x27;,padx=(0,14))
-        choice.bind(&#x27;&lt;&lt;ComboboxSelected&gt;&gt;&#x27;,lambda event:self.schedule_ai())
-        ttk.Label(settings,text=&#x27;Setup brush:&#x27;).pack(side=&#x27;left&#x27;)
-        ttk.Combobox(settings,textvariable=self.place,state=&#x27;readonly&#x27;,width=13,
-                      values=(&#x27;White Pawn&#x27;,&#x27;White King&#x27;,&#x27;Black Pawn&#x27;,&#x27;Black King&#x27;,&#x27;Erase&#x27;)).pack(side=&#x27;left&#x27;,padx=5)
-        ttk.Label(settings,text=&#x27;First turn:&#x27;).pack(side=&#x27;left&#x27;,padx=(10,0))
-        ttk.Combobox(settings,textvariable=self.setup_turn,state=&#x27;readonly&#x27;,width=7,
-                     values=(&#x27;White&#x27;,&#x27;Black&#x27;)).pack(side=&#x27;left&#x27;,padx=5)
-        ttk.Label(root,textvariable=self.status,padding=16,font=(&#x27;Segoe UI&#x27;,11)).pack(fill=&#x27;x&#x27;,side=&#x27;bottom&#x27;)
-        self.view=BoardView(root,self.click)
-        self.view.pack(fill=&#x27;both&#x27;,expand=True,padx=18)
-        self.refresh()
-
-    def reset(self, game, editing=False):
-        self.generation += 1
-        self.game,self.editing,self.busy,self.selected=game,editing,False,None
-        self.refresh()
-        self.schedule_ai()
-
-    def refresh(self):
-        moves=[m for m in self.game.legal_moves() if m.start==self.selected] if not self.editing else []
-        self.view.render(self.game,self.selected,moves)
-        if self.editing:
-            text=&#x27;Setup: choose a brush and click a dark square. Press Start position when ready.&#x27;
-        elif self.game.winner:
-            text=f&#x27;{self.game.winner} wins. Start a new game or load a position.&#x27;
-        else:
-            white=sum(p.color==&#x27;White&#x27; for p in self.game.board.values())
-            text=f&#x27;{self.game.turn} to move  |  White {white} · Black {len(self.game.board)-white}&#x27;
-            if self.game.forced is not None:
-                text += &#x27;  |  Continue the capture with the same piece.&#x27;
-        self.status.set(text)
-
-    def new_game(self):
-        self.reset(Game.standard())
-
-    def custom(self):
-        self.reset(Game(),editing=True)
-
-    def start(self):
-        if not self.editing:
-            return
-        if not self.game.board:
-            messagebox.showinfo(&#x27;Empty position&#x27;,&#x27;Place at least one piece before starting.&#x27;)
-            return
-        self.game.turn=self.setup_turn.get()
-        self.game.resolve_terminal()
-        self.reset(self.game)
-
-    def is_computer(self):
-        return self.opponent.get() == &#x27;Computer &#x27;+self.game.turn
-
-    def click(self,square):
-        if square is None or self.busy:
-            return
-        if self.editing:
-            if sum(square)%2:
-                self.status.set(&#x27;Pieces belong on dark squares.&#x27;)
-                return
-            brush=self.place.get()
-            if brush==&#x27;Erase&#x27;:
-                self.game.board.pop(square,None)
-            else:
-                color,rank=brush.split()
-                count=sum(p.color==color for sq,p in self.game.board.items() if sq!=square)
-                if count&gt;=12:
-                    self.status.set(&#x27;Each player can have at most 12 pieces.&#x27;)
-                    return
-                king=rank==&#x27;King&#x27; or square[1]==(7 if color==&#x27;White&#x27; else 0)
-                self.game.board[square]=Piece(color,king)
-            self.refresh()
-            return
-        if self.game.winner or self.is_computer():
-            return
-        legal=self.game.legal_moves()
-        move=next((m for m in legal if m.start==self.selected and m.end==square),None)
-        if move:
-            self.animate(move)
-        else:
-            self.selected=square if any(m.start==square for m in legal) else None
-            self.refresh()
-
-    def animate(self,move):
-        self.busy=True
-        self.selected=move.start
-        self.refresh()
-        generation=self.generation
-        started=time.monotonic()
-        def frame():
-            if generation!=self.generation:
-                return
-            fraction=min(1,(time.monotonic()-started)/.24)
-            smooth=fraction*fraction*(3-2*fraction)
-            a,b=self.view.center(move.start),self.view.center(move.end)
-            self.view.position_piece(move.start,(a[0]+(b[0]-a[0])*smooth,a[1]+(b[1]-a[1])*smooth))
-            if fraction&lt;1:
-                self.root.after(16,frame)
-            else:
-                self.game.apply(move)
-                self.busy=False
-                self.selected=self.game.forced
-                self.refresh()
-                self.schedule_ai()
-        frame()
-
-    def schedule_ai(self):
-        if self.editing or self.busy or self.game.winner or not self.is_computer():
-            return
-        generation=self.generation
-        def play():
-            if generation!=self.generation or self.busy or self.editing or self.game.winner or not self.is_computer():
-                return
-            move=choose_move(self.game)
-            if move is None:
-                self.game.resolve_terminal()
-                self.refresh()
-            else:
-                self.animate(move)
-        self.root.after(350,play)
-
-    def load(self):
-        path=filedialog.askopenfilename(filetypes=[(&#x27;Checkers saves&#x27;,&#x27;*.json *.txt&#x27;)])
-        if path:
-            try:
-                game=storage.load(path)
-            except (OSError,ValueError,TypeError) as error:
-                messagebox.showerror(&#x27;Unable to load&#x27;,str(error))
-                return
-            self.reset(game)
-
-    def save(self):
-        if self.busy:
-            self.status.set(&#x27;Wait for the current move to finish before saving.&#x27;)
-            return
-        path=filedialog.asksaveasfilename(defaultextension=&#x27;.json&#x27;,filetypes=[(&#x27;Checkers save&#x27;,&#x27;*.json&#x27;)])
-        if path:
-            try:
-                # Setup turn is a UI choice until Start position is pressed.
-                game=Game(dict(self.game.board),self.setup_turn.get()) if self.editing else self.game
-                storage.save(game,path)
-                self.status.set(&#x27;Game saved.&#x27;)
-            except (OSError,ValueError) as error:
-                messagebox.showerror(&#x27;Unable to save&#x27;,str(error))
-
-    def resign(self):
-        if not self.editing and not self.game.winner and not self.busy:
-            self.generation+=1
-            self.game.winner=&#x27;Black&#x27; if self.game.turn==&#x27;White&#x27; else &#x27;White&#x27;
-            self.refresh()
-
-
-def main():
-    root=tk.Tk()
-    Application(root)
-    root.mainloop()
-
-
-if __name__==&#x27;__main__&#x27;:
-    main()
-</code></pre></div></details><details id="software-design-checkers-model-py"><summary>checkers/model.py</summary><div class="excerpt"><a href="Code/Software_Design/checkers/model.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;American checkers rules; no window, disk access, or global mutable state.&quot;&quot;&quot;
+    return rng.choice([move for score, move in scores if score == best])</code></pre></details>
+<details id="software-design-checkers-app-py"><summary>checkers/app.py</summary><a href="Code/Software_Design/checkers/app.py" aria-label="Raw checkers/app.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Event-driven controller; UI creation happens only inside main().&quot;&quot;&quot;
+import time
+import tkinter as tk
+from tkinter import ttk, filedialog, messagebox
+from .model import Game, Piece
+from .view import BoardView
+from .ai import choose_move
+from . import storage
+
+
+class Application:
+    def __init__(self, root):
+        self.root = root
+        root.title(&#x27;Checkers | Graphics and Software Design&#x27;)
+        root.geometry(&#x27;960x760&#x27;)
+        root.minsize(720,560)
+        self.game = Game.standard()
+        self.selected = None
+        self.busy = False
+        self.editing = False
+        self.generation = 0
+        self.status = tk.StringVar()
+        self.opponent = tk.StringVar(value=&#x27;Computer Black&#x27;)
+        self.place = tk.StringVar(value=&#x27;White Pawn&#x27;)
+        self.setup_turn = tk.StringVar(value=&#x27;White&#x27;)
+        header = ttk.Frame(root, padding=(18,14))
+        header.pack(fill=&#x27;x&#x27;)
+        ttk.Label(header, text=&#x27;CHECKERS&#x27;, font=(&#x27;Segoe UI&#x27;,20,&#x27;bold&#x27;)).pack(side=&#x27;left&#x27;)
+        ttk.Label(header, text=&#x27;Select a piece, then a highlighted destination.&#x27;).pack(side=&#x27;right&#x27;)
+        toolbar = ttk.Frame(root, padding=(18,0,18,10))
+        toolbar.pack(fill=&#x27;x&#x27;)
+        for label, command in [(&#x27;New game&#x27;, self.new_game),(&#x27;Custom setup&#x27;, self.custom),
+                               (&#x27;Start position&#x27;, self.start),(&#x27;Load&#x27;, self.load),(&#x27;Save&#x27;, self.save),(&#x27;Resign&#x27;, self.resign)]:
+            ttk.Button(toolbar,text=label,command=command).pack(side=&#x27;left&#x27;,padx=(0,6))
+        settings = ttk.Frame(root,padding=(18,0,18,8))
+        settings.pack(fill=&#x27;x&#x27;)
+        choice=ttk.Combobox(settings,textvariable=self.opponent,state=&#x27;readonly&#x27;,width=19,
+                            values=(&#x27;Two players&#x27;,&#x27;Computer Black&#x27;,&#x27;Computer White&#x27;))
+        choice.pack(side=&#x27;left&#x27;,padx=(0,14))
+        choice.bind(&#x27;&lt;&lt;ComboboxSelected&gt;&gt;&#x27;,lambda event:self.schedule_ai())
+        ttk.Label(settings,text=&#x27;Setup brush:&#x27;).pack(side=&#x27;left&#x27;)
+        ttk.Combobox(settings,textvariable=self.place,state=&#x27;readonly&#x27;,width=13,
+                      values=(&#x27;White Pawn&#x27;,&#x27;White King&#x27;,&#x27;Black Pawn&#x27;,&#x27;Black King&#x27;,&#x27;Erase&#x27;)).pack(side=&#x27;left&#x27;,padx=5)
+        ttk.Label(settings,text=&#x27;First turn:&#x27;).pack(side=&#x27;left&#x27;,padx=(10,0))
+        ttk.Combobox(settings,textvariable=self.setup_turn,state=&#x27;readonly&#x27;,width=7,
+                     values=(&#x27;White&#x27;,&#x27;Black&#x27;)).pack(side=&#x27;left&#x27;,padx=5)
+        ttk.Label(root,textvariable=self.status,padding=16,font=(&#x27;Segoe UI&#x27;,11)).pack(fill=&#x27;x&#x27;,side=&#x27;bottom&#x27;)
+        self.view=BoardView(root,self.click)
+        self.view.pack(fill=&#x27;both&#x27;,expand=True,padx=18)
+        self.refresh()
+
+    def reset(self, game, editing=False):
+        self.generation += 1
+        self.game,self.editing,self.busy,self.selected=game,editing,False,None
+        self.refresh()
+        self.schedule_ai()
+
+    def refresh(self):
+        moves=[m for m in self.game.legal_moves() if m.start==self.selected] if not self.editing else []
+        self.view.render(self.game,self.selected,moves)
+        if self.editing:
+            text=&#x27;Setup: choose a brush and click a dark square. Press Start position when ready.&#x27;
+        elif self.game.winner:
+            text=f&#x27;{self.game.winner} wins. Start a new game or load a position.&#x27;
+        else:
+            white=sum(p.color==&#x27;White&#x27; for p in self.game.board.values())
+            text=f&#x27;{self.game.turn} to move  |  White {white} · Black {len(self.game.board)-white}&#x27;
+            if self.game.forced is not None:
+                text += &#x27;  |  Continue the capture with the same piece.&#x27;
+        self.status.set(text)
+
+    def new_game(self):
+        self.reset(Game.standard())
+
+    def custom(self):
+        self.reset(Game(),editing=True)
+
+    def start(self):
+        if not self.editing:
+            return
+        if not self.game.board:
+            messagebox.showinfo(&#x27;Empty position&#x27;,&#x27;Place at least one piece before starting.&#x27;)
+            return
+        self.game.turn=self.setup_turn.get()
+        self.game.resolve_terminal()
+        self.reset(self.game)
+
+    def is_computer(self):
+        return self.opponent.get() == &#x27;Computer &#x27;+self.game.turn
+
+    def click(self,square):
+        if square is None or self.busy:
+            return
+        if self.editing:
+            if sum(square)%2:
+                self.status.set(&#x27;Pieces belong on dark squares.&#x27;)
+                return
+            brush=self.place.get()
+            if brush==&#x27;Erase&#x27;:
+                self.game.board.pop(square,None)
+            else:
+                color,rank=brush.split()
+                count=sum(p.color==color for sq,p in self.game.board.items() if sq!=square)
+                if count&gt;=12:
+                    self.status.set(&#x27;Each player can have at most 12 pieces.&#x27;)
+                    return
+                king=rank==&#x27;King&#x27; or square[1]==(7 if color==&#x27;White&#x27; else 0)
+                self.game.board[square]=Piece(color,king)
+            self.refresh()
+            return
+        if self.game.winner or self.is_computer():
+            return
+        legal=self.game.legal_moves()
+        move=next((m for m in legal if m.start==self.selected and m.end==square),None)
+        if move:
+            self.animate(move)
+        else:
+            self.selected=square if any(m.start==square for m in legal) else None
+            self.refresh()
+
+    def animate(self,move):
+        self.busy=True
+        self.selected=move.start
+        self.refresh()
+        generation=self.generation
+        started=time.monotonic()
+        def frame():
+            if generation!=self.generation:
+                return
+            fraction=min(1,(time.monotonic()-started)/.24)
+            smooth=fraction*fraction*(3-2*fraction)
+            a,b=self.view.center(move.start),self.view.center(move.end)
+            self.view.position_piece(move.start,(a[0]+(b[0]-a[0])*smooth,a[1]+(b[1]-a[1])*smooth))
+            if fraction&lt;1:
+                self.root.after(16,frame)
+            else:
+                self.game.apply(move)
+                self.busy=False
+                self.selected=self.game.forced
+                self.refresh()
+                self.schedule_ai()
+        frame()
+
+    def schedule_ai(self):
+        if self.editing or self.busy or self.game.winner or not self.is_computer():
+            return
+        generation=self.generation
+        def play():
+            if generation!=self.generation or self.busy or self.editing or self.game.winner or not self.is_computer():
+                return
+            move=choose_move(self.game)
+            if move is None:
+                self.game.resolve_terminal()
+                self.refresh()
+            else:
+                self.animate(move)
+        self.root.after(350,play)
+
+    def load(self):
+        path=filedialog.askopenfilename(filetypes=[(&#x27;Checkers saves&#x27;,&#x27;*.json *.txt&#x27;)])
+        if path:
+            try:
+                game=storage.load(path)
+            except (OSError,ValueError,TypeError) as error:
+                messagebox.showerror(&#x27;Unable to load&#x27;,str(error))
+                return
+            self.reset(game)
+
+    def save(self):
+        if self.busy:
+            self.status.set(&#x27;Wait for the current move to finish before saving.&#x27;)
+            return
+        path=filedialog.asksaveasfilename(defaultextension=&#x27;.json&#x27;,filetypes=[(&#x27;Checkers save&#x27;,&#x27;*.json&#x27;)])
+        if path:
+            try:
+                # Setup turn is a UI choice until Start position is pressed.
+                game=Game(dict(self.game.board),self.setup_turn.get()) if self.editing else self.game
+                storage.save(game,path)
+                self.status.set(&#x27;Game saved.&#x27;)
+            except (OSError,ValueError) as error:
+                messagebox.showerror(&#x27;Unable to save&#x27;,str(error))
+
+    def resign(self):
+        if not self.editing and not self.game.winner and not self.busy:
+            self.generation+=1
+            self.game.winner=&#x27;Black&#x27; if self.game.turn==&#x27;White&#x27; else &#x27;White&#x27;
+            self.refresh()
+
+
+def main():
+    root=tk.Tk()
+    Application(root)
+    root.mainloop()
+
+
+if __name__==&#x27;__main__&#x27;:
+    main()</code></pre></details>
+<details id="software-design-checkers-model-py"><summary>checkers/model.py</summary><a href="Code/Software_Design/checkers/model.py" aria-label="Raw checkers/model.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;American checkers rules; no window, disk access, or global mutable state.&quot;&quot;&quot;
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -2034,7 +2049,7 @@ class Game:
         captures = [move for move in moves if move.captured is not None]
         return captures or moves
 
-    def apply(self, move):
+<span id="software-design-checkers-model-py-L64">    def apply(self, move):</span>
         if move not in self.legal_moves():
             raise ValueError(&#x27;That move is not legal.&#x27;)
         piece = self.board.pop(move.start)
@@ -2053,8 +2068,8 @@ class Game:
 
     def resolve_terminal(self):
         if not self.legal_moves():
-            self.winner = &#x27;Black&#x27; if self.turn == &#x27;White&#x27; else &#x27;White&#x27;
-</code></pre></div></details><details id="software-design-checkers-storage-py"><summary>checkers/storage.py</summary><div class="excerpt"><a href="Code/Software_Design/checkers/storage.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Validated JSON saves and read-only import of the original text format.&quot;&quot;&quot;
+            self.winner = &#x27;Black&#x27; if self.turn == &#x27;White&#x27; else &#x27;White&#x27;</code></pre></details>
+<details id="software-design-checkers-storage-py"><summary>checkers/storage.py</summary><a href="Code/Software_Design/checkers/storage.py" aria-label="Raw checkers/storage.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Validated JSON saves and read-only import of the original text format.&quot;&quot;&quot;
 import json
 from pathlib import Path
 from .model import Game, Piece
@@ -2122,8 +2137,8 @@ def save(game, path):
         temporary.write_text(json.dumps(data, indent=2), encoding=&#x27;utf-8&#x27;)
         temporary.replace(path)
     finally:
-        temporary.unlink(missing_ok=True)
-</code></pre></div></details><details id="software-design-checkers-view-py"><summary>checkers/view.py</summary><div class="excerpt"><a href="Code/Software_Design/checkers/view.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Canvas renderer: owns drawing objects and coordinate conversion.&quot;&quot;&quot;
+        temporary.unlink(missing_ok=True)</code></pre></details>
+<details id="software-design-checkers-view-py"><summary>checkers/view.py</summary><a href="Code/Software_Design/checkers/view.py" aria-label="Raw checkers/view.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Canvas renderer: owns drawing objects and coordinate conversion.&quot;&quot;&quot;
 import tkinter as tk
 
 
@@ -2195,13 +2210,13 @@ class BoardView(tk.Canvas):
         for move in moves:
             x,y = self.center(move.end)
             radius = self.geometry()[2]*.12
-            self.overlays.append(self.create_oval(x-radius,y-radius,x+radius,y+radius,fill=&#x27;#f5bd4f&#x27;,outline=&#x27;&#x27;))
-</code></pre></div></details><details id="software-design-run-checkers-py"><summary>run_checkers.py</summary><div class="excerpt"><a href="Code/Software_Design/run_checkers.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Launch from this folder with Python 3.10 or newer and Tkinter installed.&quot;&quot;&quot;
+            self.overlays.append(self.create_oval(x-radius,y-radius,x+radius,y+radius,fill=&#x27;#f5bd4f&#x27;,outline=&#x27;&#x27;))</code></pre></details>
+<details id="software-design-run-checkers-py"><summary>run_checkers.py</summary><a href="Code/Software_Design/run_checkers.py" aria-label="Raw run_checkers.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Launch from this folder with Python 3.10 or newer and Tkinter installed.&quot;&quot;&quot;
 from checkers.app import main
 
 if __name__ == &#x27;__main__&#x27;:
-    main()
-</code></pre></div></details><details id="software-design-tests-test-checkers-py"><summary>tests/test_checkers.py</summary><div class="excerpt"><a href="Code/Software_Design/tests/test_checkers.py">Open this file</a><pre tabindex="0"><code>import tempfile
+    main()</code></pre></details>
+<details id="software-design-tests-test-checkers-py"><summary>tests/test_checkers.py</summary><a href="Code/Software_Design/tests/test_checkers.py" aria-label="Raw tests/test_checkers.py">Raw file</a><pre tabindex="0"><code>import tempfile
 import unittest
 from pathlib import Path
 from random import Random
@@ -2286,8 +2301,8 @@ class StorageTests(unittest.TestCase):
 
 
 if __name__==&#x27;__main__&#x27;:
-    unittest.main()
-</code></pre></div></details><details id="software-design-tests-test-interface-py"><summary>tests/test_interface.py</summary><div class="excerpt"><a href="Code/Software_Design/tests/test_interface.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Integration checks for the submission&#x27;s Tk controller and footer layout.&quot;&quot;&quot;
+    unittest.main()</code></pre></details>
+<details id="software-design-tests-test-interface-py"><summary>tests/test_interface.py</summary><a href="Code/Software_Design/tests/test_interface.py" aria-label="Raw tests/test_interface.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Integration checks for the submission&#x27;s Tk controller and footer layout.&quot;&quot;&quot;
 import tempfile
 import time
 import tkinter as tk
@@ -2325,7 +2340,7 @@ class InterfaceTests(unittest.TestCase):
             time.sleep(.01)
         self.assertTrue(condition(), &quot;Timed out waiting for the controller&quot;)
 
-    def test_footer_and_board_at_supported_sizes(self):
+<span id="software-design-tests-test-interface-py-L39">    def test_footer_and_board_at_supported_sizes(self):</span>
         self.root.deiconify()
         for width, height in [(960, 760), (720, 560)]:
             with self.subTest(size=(width, height)):
@@ -2398,8 +2413,10 @@ class InterfaceTests(unittest.TestCase):
 
 
 if __name__ == &quot;__main__&quot;:
-    unittest.main()
-</code></pre></div></details></section><section class="section" id="algorithms"><h2>Algorithms and data structures</h2><details id="algorithms-benchmark-search-py"><summary>benchmark_search.py</summary><div class="excerpt"><a href="Code/Algorithms/benchmark_search.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Reproducible fixed-position comparison; results are not a strength tournament.&quot;&quot;&quot;
+    unittest.main()</code></pre></details>
+</section>
+<section id="algorithms"><h2>Algorithms</h2>
+<details id="algorithms-benchmark-search-py"><summary>benchmark_search.py</summary><a href="Code/Algorithms/benchmark_search.py" aria-label="Raw benchmark_search.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Reproducible fixed-position comparison; results are not a strength tournament.&quot;&quot;&quot;
 import argparse
 import csv
 import platform
@@ -2447,166 +2464,167 @@ def main():
     print(path)
 
 
-if __name__==&#x27;__main__&#x27;: main()
-</code></pre></div></details><details id="algorithms-benchmarks-search-results-csv"><summary>benchmarks/search_results.csv</summary><div class="excerpt"><a href="Code/Algorithms/benchmarks/search_results.csv">Open this file</a><pre tabindex="0"><code>position,depth,algorithm,score,move,nodes,leaves,cutoffs,median_seconds,repeats,python,platform
-opening,2,minimax,0,&quot;Move(start=(6, 2), end=(5, 3), captured=None)&quot;,57,49,0,0.002259,3,3.12.14,Windows-11-10.0.26300-SP0
-opening,2,alpha_beta,0,&quot;Move(start=(6, 2), end=(5, 3), captured=None)&quot;,30,22,5,0.001132,3,3.12.14,Windows-11-10.0.26300-SP0
-opening,3,minimax,7,&quot;Move(start=(2, 2), end=(3, 3), captured=None)&quot;,359,302,0,0.01371,3,3.12.14,Windows-11-10.0.26300-SP0
-opening,3,alpha_beta,7,&quot;Move(start=(2, 2), end=(3, 3), captured=None)&quot;,102,75,16,0.003969,3,3.12.14,Windows-11-10.0.26300-SP0
-opening,4,minimax,-8,&quot;Move(start=(0, 2), end=(1, 3), captured=None)&quot;,1828,1469,0,0.073438,3,3.12.14,Windows-11-10.0.26300-SP0
-opening,4,alpha_beta,-8,&quot;Move(start=(0, 2), end=(1, 3), captured=None)&quot;,459,308,99,0.017854,3,3.12.14,Windows-11-10.0.26300-SP0
-seeded_midgame,2,minimax,2,&quot;Move(start=(3, 1), end=(2, 2), captured=None)&quot;,65,56,0,0.002172,3,3.12.14,Windows-11-10.0.26300-SP0
-seeded_midgame,2,alpha_beta,2,&quot;Move(start=(3, 1), end=(2, 2), captured=None)&quot;,36,27,6,0.001157,3,3.12.14,Windows-11-10.0.26300-SP0
-seeded_midgame,3,minimax,28,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,312,240,0,0.010287,3,3.12.14,Windows-11-10.0.26300-SP0
-seeded_midgame,3,alpha_beta,28,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,91,60,19,0.003047,3,3.12.14,Windows-11-10.0.26300-SP0
-seeded_midgame,4,minimax,21,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,1580,1235,0,0.051505,3,3.12.14,Windows-11-10.0.26300-SP0
-seeded_midgame,4,alpha_beta,21,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,281,175,78,0.008555,3,3.12.14,Windows-11-10.0.26300-SP0
-capture_chain,2,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,1e-05,3,3.12.14,Windows-11-10.0.26300-SP0
-capture_chain,2,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,8e-06,3,3.12.14,Windows-11-10.0.26300-SP0
-capture_chain,3,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,9e-06,3,3.12.14,Windows-11-10.0.26300-SP0
-capture_chain,3,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,9e-06,3,3.12.14,Windows-11-10.0.26300-SP0
-capture_chain,4,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,8e-06,3,3.12.14,Windows-11-10.0.26300-SP0
-capture_chain,4,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,9e-06,3,3.12.14,Windows-11-10.0.26300-SP0
-</code></pre></div></details><details id="algorithms-benchmarks-ui-saved-game-json"><summary>benchmarks/ui_saved_game.json</summary><div class="excerpt"><a href="Code/Algorithms/benchmarks/ui_saved_game.json">Open this file</a><pre tabindex="0"><code>{
-  &quot;version&quot;: 1,
-  &quot;turn&quot;: &quot;White&quot;,
-  &quot;forced&quot;: null,
-  &quot;pieces&quot;: [
-    {
-      &quot;x&quot;: 0,
-      &quot;y&quot;: 0,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 0,
-      &quot;y&quot;: 2,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 1,
-      &quot;y&quot;: 1,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 1,
-      &quot;y&quot;: 7,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 2,
-      &quot;y&quot;: 0,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 2,
-      &quot;y&quot;: 4,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 2,
-      &quot;y&quot;: 6,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 3,
-      &quot;y&quot;: 1,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 3,
-      &quot;y&quot;: 5,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 3,
-      &quot;y&quot;: 7,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 4,
-      &quot;y&quot;: 0,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 4,
-      &quot;y&quot;: 2,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 4,
-      &quot;y&quot;: 6,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 5,
-      &quot;y&quot;: 1,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 5,
-      &quot;y&quot;: 5,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 5,
-      &quot;y&quot;: 7,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 6,
-      &quot;y&quot;: 0,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 6,
-      &quot;y&quot;: 2,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 6,
-      &quot;y&quot;: 6,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 7,
-      &quot;y&quot;: 1,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 7,
-      &quot;y&quot;: 5,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 7,
-      &quot;y&quot;: 7,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    }
-  ]
-}</code></pre></div></details><details id="algorithms-checkers---init---py"><summary>checkers/__init__.py</summary><div class="excerpt"><a href="Code/Algorithms/checkers/__init__.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Graphical checkers with independently testable game rules.&quot;&quot;&quot;
-</code></pre></div></details><details id="algorithms-checkers-ai-py"><summary>checkers/ai.py</summary><div class="excerpt"><a href="Code/Algorithms/checkers/ai.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Minimax with alpha-beta pruning; depth counts completed turns, not jumps.&quot;&quot;&quot;
+if __name__==&#x27;__main__&#x27;: main()</code></pre></details>
+<details id="algorithms-benchmarks-search-results-csv"><summary>benchmarks/search_results.csv</summary><a href="Code/Algorithms/benchmarks/search_results.csv" aria-label="Raw benchmarks/search_results.csv">Raw file</a><pre tabindex="0"><code>position,depth,algorithm,score,move,nodes,leaves,cutoffs,median_seconds,repeats,python,platform
+opening,2,minimax,0,&quot;Move(start=(6, 2), end=(5, 3), captured=None)&quot;,57,49,0,0.002259,3,3.12.14,Windows-11-10.0.26300-SP0
+opening,2,alpha_beta,0,&quot;Move(start=(6, 2), end=(5, 3), captured=None)&quot;,30,22,5,0.001132,3,3.12.14,Windows-11-10.0.26300-SP0
+opening,3,minimax,7,&quot;Move(start=(2, 2), end=(3, 3), captured=None)&quot;,359,302,0,0.01371,3,3.12.14,Windows-11-10.0.26300-SP0
+opening,3,alpha_beta,7,&quot;Move(start=(2, 2), end=(3, 3), captured=None)&quot;,102,75,16,0.003969,3,3.12.14,Windows-11-10.0.26300-SP0
+opening,4,minimax,-8,&quot;Move(start=(0, 2), end=(1, 3), captured=None)&quot;,1828,1469,0,0.073438,3,3.12.14,Windows-11-10.0.26300-SP0
+opening,4,alpha_beta,-8,&quot;Move(start=(0, 2), end=(1, 3), captured=None)&quot;,459,308,99,0.017854,3,3.12.14,Windows-11-10.0.26300-SP0
+seeded_midgame,2,minimax,2,&quot;Move(start=(3, 1), end=(2, 2), captured=None)&quot;,65,56,0,0.002172,3,3.12.14,Windows-11-10.0.26300-SP0
+seeded_midgame,2,alpha_beta,2,&quot;Move(start=(3, 1), end=(2, 2), captured=None)&quot;,36,27,6,0.001157,3,3.12.14,Windows-11-10.0.26300-SP0
+seeded_midgame,3,minimax,28,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,312,240,0,0.010287,3,3.12.14,Windows-11-10.0.26300-SP0
+seeded_midgame,3,alpha_beta,28,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,91,60,19,0.003047,3,3.12.14,Windows-11-10.0.26300-SP0
+seeded_midgame,4,minimax,21,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,1580,1235,0,0.051505,3,3.12.14,Windows-11-10.0.26300-SP0
+seeded_midgame,4,alpha_beta,21,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,281,175,78,0.008555,3,3.12.14,Windows-11-10.0.26300-SP0
+capture_chain,2,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,1e-05,3,3.12.14,Windows-11-10.0.26300-SP0
+capture_chain,2,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,8e-06,3,3.12.14,Windows-11-10.0.26300-SP0
+capture_chain,3,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,9e-06,3,3.12.14,Windows-11-10.0.26300-SP0
+capture_chain,3,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,9e-06,3,3.12.14,Windows-11-10.0.26300-SP0
+capture_chain,4,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,8e-06,3,3.12.14,Windows-11-10.0.26300-SP0
+capture_chain,4,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,9e-06,3,3.12.14,Windows-11-10.0.26300-SP0</code></pre></details>
+<details id="algorithms-benchmarks-ui-saved-game-json"><summary>benchmarks/ui_saved_game.json</summary><a href="Code/Algorithms/benchmarks/ui_saved_game.json" aria-label="Raw benchmarks/ui_saved_game.json">Raw file</a><pre tabindex="0"><code>{
+  &quot;version&quot;: 1,
+  &quot;turn&quot;: &quot;White&quot;,
+  &quot;forced&quot;: null,
+  &quot;pieces&quot;: [
+    {
+      &quot;x&quot;: 0,
+      &quot;y&quot;: 0,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 0,
+      &quot;y&quot;: 2,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 1,
+      &quot;y&quot;: 1,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 1,
+      &quot;y&quot;: 7,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 2,
+      &quot;y&quot;: 0,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 2,
+      &quot;y&quot;: 4,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 2,
+      &quot;y&quot;: 6,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 3,
+      &quot;y&quot;: 1,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 3,
+      &quot;y&quot;: 5,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 3,
+      &quot;y&quot;: 7,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 4,
+      &quot;y&quot;: 0,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 4,
+      &quot;y&quot;: 2,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 4,
+      &quot;y&quot;: 6,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 5,
+      &quot;y&quot;: 1,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 5,
+      &quot;y&quot;: 5,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 5,
+      &quot;y&quot;: 7,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 6,
+      &quot;y&quot;: 0,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 6,
+      &quot;y&quot;: 2,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 6,
+      &quot;y&quot;: 6,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 7,
+      &quot;y&quot;: 1,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 7,
+      &quot;y&quot;: 5,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 7,
+      &quot;y&quot;: 7,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    }
+  ]
+}</code></pre></details>
+<details id="algorithms-checkers---init---py"><summary>checkers/__init__.py</summary><a href="Code/Algorithms/checkers/__init__.py" aria-label="Raw checkers/__init__.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Graphical checkers with independently testable game rules.&quot;&quot;&quot;</code></pre></details>
+<details id="algorithms-checkers-ai-py"><summary>checkers/ai.py</summary><a href="Code/Algorithms/checkers/ai.py" aria-label="Raw checkers/ai.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Minimax with alpha-beta pruning; depth counts completed turns, not jumps.&quot;&quot;&quot;
 from dataclasses import dataclass
 from math import inf
 from time import perf_counter
@@ -2649,7 +2667,7 @@ def ordered_moves(game, moves):
                 -int(promotion), move.start, move.end)
     return sorted(moves, key=key)
 
-def search(game, depth=3, *, pruning=True, cancel=None):
+<span id="algorithms-checkers-ai-py-L44">def search(game, depth=3, *, pruning=True, cancel=None):</span>
     if type(depth) is not int or not 1 &lt;= depth &lt;= 8:
         raise ValueError(&#x27;Search depth must be an integer from 1 through 8.&#x27;)
     started = perf_counter()
@@ -2691,8 +2709,8 @@ def search(game, depth=3, *, pruning=True, cancel=None):
 
 def choose_move(game, rng=None, depth=3):
     &quot;&quot;&quot;Compatibility entry point; rng is unused because ties are deterministic.&quot;&quot;&quot;
-    return search(game, depth).move
-</code></pre></div></details><details id="algorithms-checkers-app-py"><summary>checkers/app.py</summary><div class="excerpt"><a href="Code/Algorithms/checkers/app.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Event-driven controller; UI creation happens only inside main().&quot;&quot;&quot;
+    return search(game, depth).move</code></pre></details>
+<details id="algorithms-checkers-app-py"><summary>checkers/app.py</summary><a href="Code/Algorithms/checkers/app.py" aria-label="Raw checkers/app.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Event-driven controller; UI creation happens only inside main().&quot;&quot;&quot;
 import time
 from queue import Queue, Empty
 from threading import Thread, Event
@@ -2939,8 +2957,8 @@ def main():
 
 
 if __name__==&#x27;__main__&#x27;:
-    main()
-</code></pre></div></details><details id="algorithms-checkers-heuristic-ai-py"><summary>checkers/heuristic_ai.py</summary><div class="excerpt"><a href="Code/Algorithms/checkers/heuristic_ai.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;A one-move heuristic opponent. No minimax or search enhancement yet.&quot;&quot;&quot;
+    main()</code></pre></details>
+<details id="algorithms-checkers-heuristic-ai-py"><summary>checkers/heuristic_ai.py</summary><a href="Code/Algorithms/checkers/heuristic_ai.py" aria-label="Raw checkers/heuristic_ai.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;A one-move heuristic opponent. No minimax or search enhancement yet.&quot;&quot;&quot;
 from random import Random
 from .model import Game
 
@@ -2964,8 +2982,8 @@ def choose_move(game, rng=None):
                  move.start[1] != (0 if piece.color == &#x27;White&#x27; else 7))
         scores.append((score, move))
     best = max(score for score, _ in scores)
-    return rng.choice([move for score, move in scores if score == best])
-</code></pre></div></details><details id="algorithms-checkers-model-py"><summary>checkers/model.py</summary><div class="excerpt"><a href="Code/Algorithms/checkers/model.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;American checkers rules; no window, disk access, or global mutable state.&quot;&quot;&quot;
+    return rng.choice([move for score, move in scores if score == best])</code></pre></details>
+<details id="algorithms-checkers-model-py"><summary>checkers/model.py</summary><a href="Code/Algorithms/checkers/model.py" aria-label="Raw checkers/model.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;American checkers rules; no window, disk access, or global mutable state.&quot;&quot;&quot;
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -3047,8 +3065,8 @@ class Game:
 
     def resolve_terminal(self):
         if not self.legal_moves():
-            self.winner = &#x27;Black&#x27; if self.turn == &#x27;White&#x27; else &#x27;White&#x27;
-</code></pre></div></details><details id="algorithms-checkers-storage-py"><summary>checkers/storage.py</summary><div class="excerpt"><a href="Code/Algorithms/checkers/storage.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Validated JSON saves and read-only import of the original text format.&quot;&quot;&quot;
+            self.winner = &#x27;Black&#x27; if self.turn == &#x27;White&#x27; else &#x27;White&#x27;</code></pre></details>
+<details id="algorithms-checkers-storage-py"><summary>checkers/storage.py</summary><a href="Code/Algorithms/checkers/storage.py" aria-label="Raw checkers/storage.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Validated JSON saves and read-only import of the original text format.&quot;&quot;&quot;
 import json
 from pathlib import Path
 from .model import Game, Piece
@@ -3116,8 +3134,8 @@ def save(game, path):
         temporary.write_text(json.dumps(data, indent=2), encoding=&#x27;utf-8&#x27;)
         temporary.replace(path)
     finally:
-        temporary.unlink(missing_ok=True)
-</code></pre></div></details><details id="algorithms-checkers-view-py"><summary>checkers/view.py</summary><div class="excerpt"><a href="Code/Algorithms/checkers/view.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Canvas renderer: owns drawing objects and coordinate conversion.&quot;&quot;&quot;
+        temporary.unlink(missing_ok=True)</code></pre></details>
+<details id="algorithms-checkers-view-py"><summary>checkers/view.py</summary><a href="Code/Algorithms/checkers/view.py" aria-label="Raw checkers/view.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Canvas renderer: owns drawing objects and coordinate conversion.&quot;&quot;&quot;
 import tkinter as tk
 
 
@@ -3189,13 +3207,13 @@ class BoardView(tk.Canvas):
         for move in moves:
             x,y = self.center(move.end)
             radius = self.geometry()[2]*.12
-            self.overlays.append(self.create_oval(x-radius,y-radius,x+radius,y+radius,fill=&#x27;#f5bd4f&#x27;,outline=&#x27;&#x27;))
-</code></pre></div></details><details id="algorithms-run-checkers-py"><summary>run_checkers.py</summary><div class="excerpt"><a href="Code/Algorithms/run_checkers.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Launch from this folder with Python 3.10 or newer and Tkinter installed.&quot;&quot;&quot;
+            self.overlays.append(self.create_oval(x-radius,y-radius,x+radius,y+radius,fill=&#x27;#f5bd4f&#x27;,outline=&#x27;&#x27;))</code></pre></details>
+<details id="algorithms-run-checkers-py"><summary>run_checkers.py</summary><a href="Code/Algorithms/run_checkers.py" aria-label="Raw run_checkers.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Launch from this folder with Python 3.10 or newer and Tkinter installed.&quot;&quot;&quot;
 from checkers.app import main
 
 if __name__ == &#x27;__main__&#x27;:
-    main()
-</code></pre></div></details><details id="algorithms-tests-test-checkers-py"><summary>tests/test_checkers.py</summary><div class="excerpt"><a href="Code/Algorithms/tests/test_checkers.py">Open this file</a><pre tabindex="0"><code>import tempfile
+    main()</code></pre></details>
+<details id="algorithms-tests-test-checkers-py"><summary>tests/test_checkers.py</summary><a href="Code/Algorithms/tests/test_checkers.py" aria-label="Raw tests/test_checkers.py">Raw file</a><pre tabindex="0"><code>import tempfile
 import unittest
 from pathlib import Path
 from random import Random
@@ -3280,8 +3298,8 @@ class StorageTests(unittest.TestCase):
 
 
 if __name__==&#x27;__main__&#x27;:
-    unittest.main()
-</code></pre></div></details><details id="algorithms-tests-test-interface-py"><summary>tests/test_interface.py</summary><div class="excerpt"><a href="Code/Algorithms/tests/test_interface.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Tk integration checks; skipped automatically when Tk cannot open a display.&quot;&quot;&quot;
+    unittest.main()</code></pre></details>
+<details id="algorithms-tests-test-interface-py"><summary>tests/test_interface.py</summary><a href="Code/Algorithms/tests/test_interface.py" aria-label="Raw tests/test_interface.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Tk integration checks; skipped automatically when Tk cannot open a display.&quot;&quot;&quot;
 import time
 import tkinter as tk
 import unittest
@@ -3359,8 +3377,8 @@ class InterfaceTests(unittest.TestCase):
             self.assertFalse(self.app.busy)
 
 
-if __name__==&#x27;__main__&#x27;: unittest.main()
-</code></pre></div></details><details id="algorithms-tests-test-search-py"><summary>tests/test_search.py</summary><div class="excerpt"><a href="Code/Algorithms/tests/test_search.py">Open this file</a><pre tabindex="0"><code>import unittest
+if __name__==&#x27;__main__&#x27;: unittest.main()</code></pre></details>
+<details id="algorithms-tests-test-search-py"><summary>tests/test_search.py</summary><a href="Code/Algorithms/tests/test_search.py" aria-label="Raw tests/test_search.py">Raw file</a><pre tabindex="0"><code>import unittest
 from random import Random
 from threading import Event
 from checkers.model import Game, Piece, Move
@@ -3441,8 +3459,10 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(search(game,2).move,search(game,2).move)
 
 
-if __name__==&#x27;__main__&#x27;: unittest.main()
-</code></pre></div></details></section><section class="section" id="databases"><h2>Databases</h2><details id="databases-benchmark-search-py"><summary>benchmark_search.py</summary><div class="excerpt"><a href="Code/Databases/benchmark_search.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Reproducible fixed-position comparison; results are not a strength tournament.&quot;&quot;&quot;
+if __name__==&#x27;__main__&#x27;: unittest.main()</code></pre></details>
+</section>
+<section id="databases"><h2>Databases</h2>
+<details id="databases-benchmark-search-py"><summary>benchmark_search.py</summary><a href="Code/Databases/benchmark_search.py" aria-label="Raw benchmark_search.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Reproducible fixed-position comparison; results are not a strength tournament.&quot;&quot;&quot;
 import argparse
 import csv
 import platform
@@ -3490,166 +3510,167 @@ def main():
     print(path)
 
 
-if __name__==&#x27;__main__&#x27;: main()
-</code></pre></div></details><details id="databases-benchmarks-search-results-csv"><summary>benchmarks/search_results.csv</summary><div class="excerpt"><a href="Code/Databases/benchmarks/search_results.csv">Open this file</a><pre tabindex="0"><code>position,depth,algorithm,score,move,nodes,leaves,cutoffs,median_seconds,repeats,python,platform
-opening,2,minimax,0,&quot;Move(start=(6, 2), end=(5, 3), captured=None)&quot;,57,49,0,0.002192,3,3.12.14,Windows-11-10.0.26200-SP0
-opening,2,alpha_beta,0,&quot;Move(start=(6, 2), end=(5, 3), captured=None)&quot;,30,22,5,0.001102,3,3.12.14,Windows-11-10.0.26200-SP0
-opening,3,minimax,7,&quot;Move(start=(2, 2), end=(3, 3), captured=None)&quot;,359,302,0,0.013925,3,3.12.14,Windows-11-10.0.26200-SP0
-opening,3,alpha_beta,7,&quot;Move(start=(2, 2), end=(3, 3), captured=None)&quot;,102,75,16,0.003821,3,3.12.14,Windows-11-10.0.26200-SP0
-opening,4,minimax,-8,&quot;Move(start=(0, 2), end=(1, 3), captured=None)&quot;,1828,1469,0,0.071744,3,3.12.14,Windows-11-10.0.26200-SP0
-opening,4,alpha_beta,-8,&quot;Move(start=(0, 2), end=(1, 3), captured=None)&quot;,459,308,99,0.017931,3,3.12.14,Windows-11-10.0.26200-SP0
-seeded_midgame,2,minimax,2,&quot;Move(start=(3, 1), end=(2, 2), captured=None)&quot;,65,56,0,0.002106,3,3.12.14,Windows-11-10.0.26200-SP0
-seeded_midgame,2,alpha_beta,2,&quot;Move(start=(3, 1), end=(2, 2), captured=None)&quot;,36,27,6,0.001152,3,3.12.14,Windows-11-10.0.26200-SP0
-seeded_midgame,3,minimax,28,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,312,240,0,0.010012,3,3.12.14,Windows-11-10.0.26200-SP0
-seeded_midgame,3,alpha_beta,28,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,91,60,19,0.002961,3,3.12.14,Windows-11-10.0.26200-SP0
-seeded_midgame,4,minimax,21,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,1580,1235,0,0.050932,3,3.12.14,Windows-11-10.0.26200-SP0
-seeded_midgame,4,alpha_beta,21,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,281,175,78,0.008574,3,3.12.14,Windows-11-10.0.26200-SP0
-capture_chain,2,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,1e-05,3,3.12.14,Windows-11-10.0.26200-SP0
-capture_chain,2,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,1e-05,3,3.12.14,Windows-11-10.0.26200-SP0
-capture_chain,3,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,1e-05,3,3.12.14,Windows-11-10.0.26200-SP0
-capture_chain,3,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,8e-06,3,3.12.14,Windows-11-10.0.26200-SP0
-capture_chain,4,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,8e-06,3,3.12.14,Windows-11-10.0.26200-SP0
-capture_chain,4,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,9e-06,3,3.12.14,Windows-11-10.0.26200-SP0
-</code></pre></div></details><details id="databases-benchmarks-ui-saved-game-json"><summary>benchmarks/ui_saved_game.json</summary><div class="excerpt"><a href="Code/Databases/benchmarks/ui_saved_game.json">Open this file</a><pre tabindex="0"><code>{
-  &quot;version&quot;: 1,
-  &quot;turn&quot;: &quot;White&quot;,
-  &quot;forced&quot;: null,
-  &quot;pieces&quot;: [
-    {
-      &quot;x&quot;: 0,
-      &quot;y&quot;: 0,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 0,
-      &quot;y&quot;: 2,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 1,
-      &quot;y&quot;: 1,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 1,
-      &quot;y&quot;: 7,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 2,
-      &quot;y&quot;: 0,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 2,
-      &quot;y&quot;: 4,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 2,
-      &quot;y&quot;: 6,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 3,
-      &quot;y&quot;: 1,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 3,
-      &quot;y&quot;: 5,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 3,
-      &quot;y&quot;: 7,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 4,
-      &quot;y&quot;: 0,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 4,
-      &quot;y&quot;: 2,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 4,
-      &quot;y&quot;: 6,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 5,
-      &quot;y&quot;: 1,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 5,
-      &quot;y&quot;: 5,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 5,
-      &quot;y&quot;: 7,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 6,
-      &quot;y&quot;: 0,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 6,
-      &quot;y&quot;: 2,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 6,
-      &quot;y&quot;: 6,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 7,
-      &quot;y&quot;: 1,
-      &quot;color&quot;: &quot;White&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 7,
-      &quot;y&quot;: 5,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    },
-    {
-      &quot;x&quot;: 7,
-      &quot;y&quot;: 7,
-      &quot;color&quot;: &quot;Black&quot;,
-      &quot;king&quot;: false
-    }
-  ]
-}</code></pre></div></details><details id="databases-checkers---init---py"><summary>checkers/__init__.py</summary><div class="excerpt"><a href="Code/Databases/checkers/__init__.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Graphical checkers with independently testable game rules.&quot;&quot;&quot;
-</code></pre></div></details><details id="databases-checkers-ai-py"><summary>checkers/ai.py</summary><div class="excerpt"><a href="Code/Databases/checkers/ai.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Minimax with alpha-beta pruning; depth counts completed turns, not jumps.&quot;&quot;&quot;
+if __name__==&#x27;__main__&#x27;: main()</code></pre></details>
+<details id="databases-benchmarks-search-results-csv"><summary>benchmarks/search_results.csv</summary><a href="Code/Databases/benchmarks/search_results.csv" aria-label="Raw benchmarks/search_results.csv">Raw file</a><pre tabindex="0"><code>position,depth,algorithm,score,move,nodes,leaves,cutoffs,median_seconds,repeats,python,platform
+opening,2,minimax,0,&quot;Move(start=(6, 2), end=(5, 3), captured=None)&quot;,57,49,0,0.002192,3,3.12.14,Windows-11-10.0.26200-SP0
+opening,2,alpha_beta,0,&quot;Move(start=(6, 2), end=(5, 3), captured=None)&quot;,30,22,5,0.001102,3,3.12.14,Windows-11-10.0.26200-SP0
+opening,3,minimax,7,&quot;Move(start=(2, 2), end=(3, 3), captured=None)&quot;,359,302,0,0.013925,3,3.12.14,Windows-11-10.0.26200-SP0
+opening,3,alpha_beta,7,&quot;Move(start=(2, 2), end=(3, 3), captured=None)&quot;,102,75,16,0.003821,3,3.12.14,Windows-11-10.0.26200-SP0
+opening,4,minimax,-8,&quot;Move(start=(0, 2), end=(1, 3), captured=None)&quot;,1828,1469,0,0.071744,3,3.12.14,Windows-11-10.0.26200-SP0
+opening,4,alpha_beta,-8,&quot;Move(start=(0, 2), end=(1, 3), captured=None)&quot;,459,308,99,0.017931,3,3.12.14,Windows-11-10.0.26200-SP0
+seeded_midgame,2,minimax,2,&quot;Move(start=(3, 1), end=(2, 2), captured=None)&quot;,65,56,0,0.002106,3,3.12.14,Windows-11-10.0.26200-SP0
+seeded_midgame,2,alpha_beta,2,&quot;Move(start=(3, 1), end=(2, 2), captured=None)&quot;,36,27,6,0.001152,3,3.12.14,Windows-11-10.0.26200-SP0
+seeded_midgame,3,minimax,28,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,312,240,0,0.010012,3,3.12.14,Windows-11-10.0.26200-SP0
+seeded_midgame,3,alpha_beta,28,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,91,60,19,0.002961,3,3.12.14,Windows-11-10.0.26200-SP0
+seeded_midgame,4,minimax,21,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,1580,1235,0,0.050932,3,3.12.14,Windows-11-10.0.26200-SP0
+seeded_midgame,4,alpha_beta,21,&quot;Move(start=(1, 1), end=(2, 2), captured=None)&quot;,281,175,78,0.008574,3,3.12.14,Windows-11-10.0.26200-SP0
+capture_chain,2,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,1e-05,3,3.12.14,Windows-11-10.0.26200-SP0
+capture_chain,2,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,1e-05,3,3.12.14,Windows-11-10.0.26200-SP0
+capture_chain,3,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,1e-05,3,3.12.14,Windows-11-10.0.26200-SP0
+capture_chain,3,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,8e-06,3,3.12.14,Windows-11-10.0.26200-SP0
+capture_chain,4,minimax,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,8e-06,3,3.12.14,Windows-11-10.0.26200-SP0
+capture_chain,4,alpha_beta,100000,&quot;Move(start=(0, 0), end=(2, 2), captured=(1, 1))&quot;,3,1,0,9e-06,3,3.12.14,Windows-11-10.0.26200-SP0</code></pre></details>
+<details id="databases-benchmarks-ui-saved-game-json"><summary>benchmarks/ui_saved_game.json</summary><a href="Code/Databases/benchmarks/ui_saved_game.json" aria-label="Raw benchmarks/ui_saved_game.json">Raw file</a><pre tabindex="0"><code>{
+  &quot;version&quot;: 1,
+  &quot;turn&quot;: &quot;White&quot;,
+  &quot;forced&quot;: null,
+  &quot;pieces&quot;: [
+    {
+      &quot;x&quot;: 0,
+      &quot;y&quot;: 0,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 0,
+      &quot;y&quot;: 2,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 1,
+      &quot;y&quot;: 1,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 1,
+      &quot;y&quot;: 7,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 2,
+      &quot;y&quot;: 0,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 2,
+      &quot;y&quot;: 4,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 2,
+      &quot;y&quot;: 6,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 3,
+      &quot;y&quot;: 1,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 3,
+      &quot;y&quot;: 5,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 3,
+      &quot;y&quot;: 7,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 4,
+      &quot;y&quot;: 0,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 4,
+      &quot;y&quot;: 2,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 4,
+      &quot;y&quot;: 6,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 5,
+      &quot;y&quot;: 1,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 5,
+      &quot;y&quot;: 5,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 5,
+      &quot;y&quot;: 7,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 6,
+      &quot;y&quot;: 0,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 6,
+      &quot;y&quot;: 2,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 6,
+      &quot;y&quot;: 6,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 7,
+      &quot;y&quot;: 1,
+      &quot;color&quot;: &quot;White&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 7,
+      &quot;y&quot;: 5,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    },
+    {
+      &quot;x&quot;: 7,
+      &quot;y&quot;: 7,
+      &quot;color&quot;: &quot;Black&quot;,
+      &quot;king&quot;: false
+    }
+  ]
+}</code></pre></details>
+<details id="databases-checkers---init---py"><summary>checkers/__init__.py</summary><a href="Code/Databases/checkers/__init__.py" aria-label="Raw checkers/__init__.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Graphical checkers with independently testable game rules.&quot;&quot;&quot;</code></pre></details>
+<details id="databases-checkers-ai-py"><summary>checkers/ai.py</summary><a href="Code/Databases/checkers/ai.py" aria-label="Raw checkers/ai.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Minimax with alpha-beta pruning; depth counts completed turns, not jumps.&quot;&quot;&quot;
 from dataclasses import dataclass
 from math import inf
 from time import perf_counter
@@ -3734,277 +3755,277 @@ def search(game, depth=3, *, pruning=True, cancel=None):
 
 def choose_move(game, rng=None, depth=3):
     &quot;&quot;&quot;Compatibility entry point; rng is unused because ties are deterministic.&quot;&quot;&quot;
-    return search(game, depth).move
-</code></pre></div></details><details id="databases-checkers-app-py"><summary>checkers/app.py</summary><div class="excerpt"><a href="Code/Databases/checkers/app.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Event-driven controller; UI creation happens only inside main().&quot;&quot;&quot;
-import time
-import sqlite3
-from pathlib import Path
-from queue import Queue, Empty
-from threading import Thread, Event
-import tkinter as tk
-from tkinter import ttk, filedialog, messagebox
-from .model import Game, Piece
-from .view import BoardView
-from .ai import search, SearchCancelled
-from . import storage
-from .library_ui import LibraryDialog
-
-
-class Application:
-    def __init__(self, root):
-        self.root = root
-        root.title(&#x27;Checkers | Saved Position Library&#x27;)
-        root.geometry(&#x27;960x760&#x27;)
-        root.minsize(720,560)
-        self.game = Game.standard()
-        self.selected = None
-        self.busy = False
-        self.editing = False
-        self.generation = 0
-        self.search_cancel = Event()
-        self.depth = tk.IntVar(value=3)
-        self.analysis = tk.StringVar(value=&#x27;Search statistics appear after the computer decides.&#x27;)
-        root.protocol(&#x27;WM_DELETE_WINDOW&#x27;, self.close)
-        self.status = tk.StringVar()
-        self.opponent = tk.StringVar(value=&#x27;Computer Black&#x27;)
-        self.place = tk.StringVar(value=&#x27;White Pawn&#x27;)
-        self.setup_turn = tk.StringVar(value=&#x27;White&#x27;)
-        header = ttk.Frame(root, padding=(18,14))
-        header.pack(fill=&#x27;x&#x27;)
-        ttk.Label(header, text=&#x27;CHECKERS&#x27;, font=(&#x27;Segoe UI&#x27;,20,&#x27;bold&#x27;)).pack(side=&#x27;left&#x27;)
-        ttk.Label(header, text=&#x27;Select a piece, then a highlighted destination.&#x27;).pack(side=&#x27;right&#x27;)
-        toolbar = ttk.Frame(root, padding=(18,0,18,10))
-        toolbar.pack(fill=&#x27;x&#x27;)
-        for label, command in [(&#x27;New game&#x27;, self.new_game),(&#x27;Custom setup&#x27;, self.custom),
-                               (&#x27;Start position&#x27;, self.start),(&#x27;Load&#x27;, self.load),(&#x27;Save&#x27;, self.save),(&#x27;Resign&#x27;, self.resign)]:
-            ttk.Button(toolbar,text=label,command=command).pack(side=&#x27;left&#x27;,padx=(0,6))
-        settings = ttk.Frame(root,padding=(18,0,18,8))
-        settings.pack(fill=&#x27;x&#x27;)
-        choice=ttk.Combobox(settings,textvariable=self.opponent,state=&#x27;readonly&#x27;,width=19,
-                            values=(&#x27;Two players&#x27;,&#x27;Computer Black&#x27;,&#x27;Computer White&#x27;))
-        choice.pack(side=&#x27;left&#x27;,padx=(0,14))
-        choice.bind(&#x27;&lt;&lt;ComboboxSelected&gt;&gt;&#x27;,lambda event:self.reset(self.game,self.editing))
-        ttk.Label(settings,text=&#x27;Setup brush:&#x27;).pack(side=&#x27;left&#x27;)
-        ttk.Combobox(settings,textvariable=self.place,state=&#x27;readonly&#x27;,width=13,
-                      values=(&#x27;White Pawn&#x27;,&#x27;White King&#x27;,&#x27;Black Pawn&#x27;,&#x27;Black King&#x27;,&#x27;Erase&#x27;)).pack(side=&#x27;left&#x27;,padx=5)
-        ttk.Label(settings,text=&#x27;First turn:&#x27;).pack(side=&#x27;left&#x27;,padx=(10,0))
-        ttk.Combobox(settings,textvariable=self.setup_turn,state=&#x27;readonly&#x27;,width=7,
-                     values=(&#x27;White&#x27;,&#x27;Black&#x27;)).pack(side=&#x27;left&#x27;,padx=5)
-        search_settings=ttk.Frame(root,padding=(18,0,18,8))
-        search_settings.pack(fill=&#x27;x&#x27;)
-        ttk.Label(search_settings,text=&#x27;Search depth in turns:&#x27;).pack(side=&#x27;left&#x27;)
-        depth_choice=ttk.Combobox(search_settings,textvariable=self.depth,state=&#x27;readonly&#x27;,width=3,values=(1,2,3,4))
-        depth_choice.pack(side=&#x27;left&#x27;,padx=8)
-        depth_choice.bind(&#x27;&lt;&lt;ComboboxSelected&gt;&gt;&#x27;,lambda event:self.reset(self.game,self.editing))
-        ttk.Label(search_settings,textvariable=self.analysis).pack(side=&#x27;left&#x27;)
-        library_row=ttk.Frame(root,padding=(18,0,18,8))
-        library_row.pack(fill=&#x27;x&#x27;)
-        ttk.Button(library_row,text=&#x27;Saved positions&#x27;,command=self.open_library).pack(side=&#x27;left&#x27;)
-        ttk.Label(library_row,text=&#x27;Keep named positions and settings in your local library.&#x27;).pack(side=&#x27;left&#x27;,padx=10)
-        self.view=BoardView(root,self.click)
-        # Reserve the footer before the expanding canvas claims the remaining space.
-        self.status_label=ttk.Label(root,textvariable=self.status,padding=16,font=(&#x27;Segoe UI&#x27;,11))
-        self.status_label.pack(side=&#x27;bottom&#x27;,fill=&#x27;x&#x27;)
-        self.view.pack(fill=&#x27;both&#x27;,expand=True,padx=18)
-        self.refresh()
-
-    def reset(self, game, editing=False):
-        self.search_cancel.set()
-        self.search_cancel = Event()
-        self.generation += 1
-        self.analysis.set(&#x27;Search statistics appear after the computer decides.&#x27;)
-        self.game,self.editing,self.busy,self.selected=game,editing,False,None
-        self.refresh()
-        self.schedule_ai()
-
-    def refresh(self):
-        moves=[m for m in self.game.legal_moves() if m.start==self.selected] if not self.editing else []
-        self.view.render(self.game,self.selected,moves)
-        if self.editing:
-            text=&#x27;Setup: choose a brush and click a dark square. Press Start position when ready.&#x27;
-        elif self.game.winner:
-            text=f&#x27;{self.game.winner} wins. Start a new game or load a position.&#x27;
-        else:
-            white=sum(p.color==&#x27;White&#x27; for p in self.game.board.values())
-            text=f&#x27;{self.game.turn} to move  |  White {white} · Black {len(self.game.board)-white}&#x27;
-            if self.game.forced is not None:
-                text += &#x27;  |  Continue the capture with the same piece.&#x27;
-        self.status.set(text)
-
-    def new_game(self):
-        self.reset(Game.standard())
-
-    def custom(self):
-        self.reset(Game(),editing=True)
-
-    def start(self):
-        if not self.editing:
-            return
-        if not self.game.board:
-            messagebox.showinfo(&#x27;Empty position&#x27;,&#x27;Place at least one piece before starting.&#x27;)
-            return
-        self.game.turn=self.setup_turn.get()
-        self.game.resolve_terminal()
-        self.reset(self.game)
-
-    def is_computer(self):
-        return self.opponent.get() == &#x27;Computer &#x27;+self.game.turn
-
-    def click(self,square):
-        if square is None or self.busy:
-            return
-        if self.editing:
-            if sum(square)%2:
-                self.status.set(&#x27;Pieces belong on dark squares.&#x27;)
-                return
-            brush=self.place.get()
-            if brush==&#x27;Erase&#x27;:
-                self.game.board.pop(square,None)
-            else:
-                color,rank=brush.split()
-                count=sum(p.color==color for sq,p in self.game.board.items() if sq!=square)
-                if count&gt;=12:
-                    self.status.set(&#x27;Each player can have at most 12 pieces.&#x27;)
-                    return
-                king=rank==&#x27;King&#x27; or square[1]==(7 if color==&#x27;White&#x27; else 0)
-                self.game.board[square]=Piece(color,king)
-            self.refresh()
-            return
-        if self.game.winner or self.is_computer():
-            return
-        legal=self.game.legal_moves()
-        move=next((m for m in legal if m.start==self.selected and m.end==square),None)
-        if move:
-            self.animate(move)
-        else:
-            self.selected=square if any(m.start==square for m in legal) else None
-            self.refresh()
-
-    def animate(self,move):
-        self.busy=True
-        self.selected=move.start
-        self.refresh()
-        generation=self.generation
-        started=time.monotonic()
-        def frame():
-            if generation!=self.generation:
-                return
-            fraction=min(1,(time.monotonic()-started)/.24)
-            smooth=fraction*fraction*(3-2*fraction)
-            a,b=self.view.center(move.start),self.view.center(move.end)
-            self.view.position_piece(move.start,(a[0]+(b[0]-a[0])*smooth,a[1]+(b[1]-a[1])*smooth))
-            if fraction&lt;1:
-                self.root.after(16,frame)
-            else:
-                self.game.apply(move)
-                self.busy=False
-                self.selected=self.game.forced
-                self.refresh()
-                self.schedule_ai()
-        frame()
-
-    def schedule_ai(self):
-        if self.editing or self.busy or self.game.winner or not self.is_computer():
-            return
-        generation=self.generation
-        def play():
-            if generation!=self.generation or self.busy or self.editing or self.game.winner or not self.is_computer():
-                return
-            self.busy=True
-            self.analysis.set(&#x27;Thinking...&#x27;)
-            snapshot=Game(dict(self.game.board),self.game.turn,self.game.forced,self.game.winner)
-            depth=self.depth.get()
-            cancel=self.search_cancel
-            results=Queue()
-            def worker():
-                try:
-                    results.put(search(snapshot,depth,cancel=cancel))
-                except Exception as error:
-                    results.put(error)
-            Thread(target=worker,daemon=True).start()
-            def poll():
-                if generation!=self.generation:
-                    return
-                try:
-                    result=results.get_nowait()
-                except Empty:
-                    self.root.after(20,poll)
-                    return
-                self.busy=False
-                if isinstance(result,Exception):
-                    if not isinstance(result,SearchCancelled):
-                        self.analysis.set(&#x27;Search failed; select a mode or start a new game.&#x27;)
-                        messagebox.showerror(&#x27;Search failed&#x27;,str(result))
-                    return
-                self.analysis.set(f&#x27;Depth {result.depth} | {result.stats.nodes:,} nodes | &#x27;
-                                  f&#x27;{result.stats.cutoffs:,} cutoffs | {result.stats.elapsed_seconds:.3f}s&#x27;)
-                if result.move is None:
-                    self.game.resolve_terminal()
-                    self.refresh()
-                else:
-                    self.animate(result.move)
-            poll()
-        self.root.after(350,play)
-
-    def close(self):
-        self.search_cancel.set()
-        self.generation+=1
-        self.root.destroy()
-
-    def open_library(self):
-        if self.busy or self.editing:
-            self.status.set(&#x27;Finish the move or start your custom position before opening the library.&#x27;)
-            return
-        self.search_cancel.set()
-        self.search_cancel=Event()
-        self.generation+=1
-        try:
-            LibraryDialog(self,Path(__file__).resolve().parent.parent/&#x27;data&#x27;/&#x27;positions.sqlite3&#x27;)
-        except (OSError,sqlite3.Error,ValueError) as error:
-            messagebox.showerror(&#x27;Unable to open library&#x27;,str(error))
-            self.schedule_ai()
-
-    def load(self):
-        path=filedialog.askopenfilename(filetypes=[(&#x27;Checkers saves&#x27;,&#x27;*.json *.txt&#x27;)])
-        if path:
-            try:
-                game=storage.load(path)
-            except (OSError,ValueError,TypeError) as error:
-                messagebox.showerror(&#x27;Unable to load&#x27;,str(error))
-                return
-            self.reset(game)
-
-    def save(self):
-        if self.busy:
-            self.status.set(&#x27;Wait for the current move to finish before saving.&#x27;)
-            return
-        path=filedialog.asksaveasfilename(defaultextension=&#x27;.json&#x27;,filetypes=[(&#x27;Checkers save&#x27;,&#x27;*.json&#x27;)])
-        if path:
-            try:
-                # Setup turn is a UI choice until Start position is pressed.
-                game=Game(dict(self.game.board),self.setup_turn.get()) if self.editing else self.game
-                storage.save(game,path)
-                self.status.set(&#x27;Game saved.&#x27;)
-            except (OSError,ValueError) as error:
-                messagebox.showerror(&#x27;Unable to save&#x27;,str(error))
-
-    def resign(self):
-        if not self.editing and not self.game.winner and not self.busy:
-            self.generation+=1
-            self.game.winner=&#x27;Black&#x27; if self.game.turn==&#x27;White&#x27; else &#x27;White&#x27;
-            self.game.forced=None
-            self.refresh()
-
-
-def main():
-    root=tk.Tk()
-    Application(root)
-    root.mainloop()
-
-
-if __name__==&#x27;__main__&#x27;:
-    main()
-</code></pre></div></details><details id="databases-checkers-database-py"><summary>checkers/database.py</summary><div class="excerpt"><a href="Code/Databases/checkers/database.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;SQLite position library. One transaction replaces a parent and all its pieces.&quot;&quot;&quot;
+    return search(game, depth).move</code></pre></details>
+<details id="databases-checkers-app-py"><summary>checkers/app.py</summary><a href="Code/Databases/checkers/app.py" aria-label="Raw checkers/app.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Event-driven controller; UI creation happens only inside main().&quot;&quot;&quot;
+import time
+import sqlite3
+from pathlib import Path
+from queue import Queue, Empty
+from threading import Thread, Event
+import tkinter as tk
+from tkinter import ttk, filedialog, messagebox
+from .model import Game, Piece
+from .view import BoardView
+from .ai import search, SearchCancelled
+from . import storage
+from .library_ui import LibraryDialog
+
+
+class Application:
+    def __init__(self, root):
+        self.root = root
+        root.title(&#x27;Checkers | Saved Position Library&#x27;)
+        root.geometry(&#x27;960x760&#x27;)
+        root.minsize(720,560)
+        self.game = Game.standard()
+        self.selected = None
+        self.busy = False
+        self.editing = False
+        self.generation = 0
+        self.search_cancel = Event()
+        self.depth = tk.IntVar(value=3)
+        self.analysis = tk.StringVar(value=&#x27;Search statistics appear after the computer decides.&#x27;)
+        root.protocol(&#x27;WM_DELETE_WINDOW&#x27;, self.close)
+        self.status = tk.StringVar()
+        self.opponent = tk.StringVar(value=&#x27;Computer Black&#x27;)
+        self.place = tk.StringVar(value=&#x27;White Pawn&#x27;)
+        self.setup_turn = tk.StringVar(value=&#x27;White&#x27;)
+        header = ttk.Frame(root, padding=(18,14))
+        header.pack(fill=&#x27;x&#x27;)
+        ttk.Label(header, text=&#x27;CHECKERS&#x27;, font=(&#x27;Segoe UI&#x27;,20,&#x27;bold&#x27;)).pack(side=&#x27;left&#x27;)
+        ttk.Label(header, text=&#x27;Select a piece, then a highlighted destination.&#x27;).pack(side=&#x27;right&#x27;)
+        toolbar = ttk.Frame(root, padding=(18,0,18,10))
+        toolbar.pack(fill=&#x27;x&#x27;)
+        for label, command in [(&#x27;New game&#x27;, self.new_game),(&#x27;Custom setup&#x27;, self.custom),
+                               (&#x27;Start position&#x27;, self.start),(&#x27;Load&#x27;, self.load),(&#x27;Save&#x27;, self.save),(&#x27;Resign&#x27;, self.resign)]:
+            ttk.Button(toolbar,text=label,command=command).pack(side=&#x27;left&#x27;,padx=(0,6))
+        settings = ttk.Frame(root,padding=(18,0,18,8))
+        settings.pack(fill=&#x27;x&#x27;)
+        choice=ttk.Combobox(settings,textvariable=self.opponent,state=&#x27;readonly&#x27;,width=19,
+                            values=(&#x27;Two players&#x27;,&#x27;Computer Black&#x27;,&#x27;Computer White&#x27;))
+        choice.pack(side=&#x27;left&#x27;,padx=(0,14))
+        choice.bind(&#x27;&lt;&lt;ComboboxSelected&gt;&gt;&#x27;,lambda event:self.reset(self.game,self.editing))
+        ttk.Label(settings,text=&#x27;Setup brush:&#x27;).pack(side=&#x27;left&#x27;)
+        ttk.Combobox(settings,textvariable=self.place,state=&#x27;readonly&#x27;,width=13,
+                      values=(&#x27;White Pawn&#x27;,&#x27;White King&#x27;,&#x27;Black Pawn&#x27;,&#x27;Black King&#x27;,&#x27;Erase&#x27;)).pack(side=&#x27;left&#x27;,padx=5)
+        ttk.Label(settings,text=&#x27;First turn:&#x27;).pack(side=&#x27;left&#x27;,padx=(10,0))
+        ttk.Combobox(settings,textvariable=self.setup_turn,state=&#x27;readonly&#x27;,width=7,
+                     values=(&#x27;White&#x27;,&#x27;Black&#x27;)).pack(side=&#x27;left&#x27;,padx=5)
+        search_settings=ttk.Frame(root,padding=(18,0,18,8))
+        search_settings.pack(fill=&#x27;x&#x27;)
+        ttk.Label(search_settings,text=&#x27;Search depth in turns:&#x27;).pack(side=&#x27;left&#x27;)
+        depth_choice=ttk.Combobox(search_settings,textvariable=self.depth,state=&#x27;readonly&#x27;,width=3,values=(1,2,3,4))
+        depth_choice.pack(side=&#x27;left&#x27;,padx=8)
+        depth_choice.bind(&#x27;&lt;&lt;ComboboxSelected&gt;&gt;&#x27;,lambda event:self.reset(self.game,self.editing))
+        ttk.Label(search_settings,textvariable=self.analysis).pack(side=&#x27;left&#x27;)
+        library_row=ttk.Frame(root,padding=(18,0,18,8))
+        library_row.pack(fill=&#x27;x&#x27;)
+        ttk.Button(library_row,text=&#x27;Saved positions&#x27;,command=self.open_library).pack(side=&#x27;left&#x27;)
+        ttk.Label(library_row,text=&#x27;Keep named positions and settings in your local library.&#x27;).pack(side=&#x27;left&#x27;,padx=10)
+        self.view=BoardView(root,self.click)
+        # Reserve the footer before the expanding canvas claims the remaining space.
+        self.status_label=ttk.Label(root,textvariable=self.status,padding=16,font=(&#x27;Segoe UI&#x27;,11))
+        self.status_label.pack(side=&#x27;bottom&#x27;,fill=&#x27;x&#x27;)
+        self.view.pack(fill=&#x27;both&#x27;,expand=True,padx=18)
+        self.refresh()
+
+    def reset(self, game, editing=False):
+        self.search_cancel.set()
+        self.search_cancel = Event()
+        self.generation += 1
+        self.analysis.set(&#x27;Search statistics appear after the computer decides.&#x27;)
+        self.game,self.editing,self.busy,self.selected=game,editing,False,None
+        self.refresh()
+        self.schedule_ai()
+
+    def refresh(self):
+        moves=[m for m in self.game.legal_moves() if m.start==self.selected] if not self.editing else []
+        self.view.render(self.game,self.selected,moves)
+        if self.editing:
+            text=&#x27;Setup: choose a brush and click a dark square. Press Start position when ready.&#x27;
+        elif self.game.winner:
+            text=f&#x27;{self.game.winner} wins. Start a new game or load a position.&#x27;
+        else:
+            white=sum(p.color==&#x27;White&#x27; for p in self.game.board.values())
+            text=f&#x27;{self.game.turn} to move  |  White {white} · Black {len(self.game.board)-white}&#x27;
+            if self.game.forced is not None:
+                text += &#x27;  |  Continue the capture with the same piece.&#x27;
+        self.status.set(text)
+
+    def new_game(self):
+        self.reset(Game.standard())
+
+    def custom(self):
+        self.reset(Game(),editing=True)
+
+    def start(self):
+        if not self.editing:
+            return
+        if not self.game.board:
+            messagebox.showinfo(&#x27;Empty position&#x27;,&#x27;Place at least one piece before starting.&#x27;)
+            return
+        self.game.turn=self.setup_turn.get()
+        self.game.resolve_terminal()
+        self.reset(self.game)
+
+    def is_computer(self):
+        return self.opponent.get() == &#x27;Computer &#x27;+self.game.turn
+
+    def click(self,square):
+        if square is None or self.busy:
+            return
+        if self.editing:
+            if sum(square)%2:
+                self.status.set(&#x27;Pieces belong on dark squares.&#x27;)
+                return
+            brush=self.place.get()
+            if brush==&#x27;Erase&#x27;:
+                self.game.board.pop(square,None)
+            else:
+                color,rank=brush.split()
+                count=sum(p.color==color for sq,p in self.game.board.items() if sq!=square)
+                if count&gt;=12:
+                    self.status.set(&#x27;Each player can have at most 12 pieces.&#x27;)
+                    return
+                king=rank==&#x27;King&#x27; or square[1]==(7 if color==&#x27;White&#x27; else 0)
+                self.game.board[square]=Piece(color,king)
+            self.refresh()
+            return
+        if self.game.winner or self.is_computer():
+            return
+        legal=self.game.legal_moves()
+        move=next((m for m in legal if m.start==self.selected and m.end==square),None)
+        if move:
+            self.animate(move)
+        else:
+            self.selected=square if any(m.start==square for m in legal) else None
+            self.refresh()
+
+    def animate(self,move):
+        self.busy=True
+        self.selected=move.start
+        self.refresh()
+        generation=self.generation
+        started=time.monotonic()
+        def frame():
+            if generation!=self.generation:
+                return
+            fraction=min(1,(time.monotonic()-started)/.24)
+            smooth=fraction*fraction*(3-2*fraction)
+            a,b=self.view.center(move.start),self.view.center(move.end)
+            self.view.position_piece(move.start,(a[0]+(b[0]-a[0])*smooth,a[1]+(b[1]-a[1])*smooth))
+            if fraction&lt;1:
+                self.root.after(16,frame)
+            else:
+                self.game.apply(move)
+                self.busy=False
+                self.selected=self.game.forced
+                self.refresh()
+                self.schedule_ai()
+        frame()
+
+    def schedule_ai(self):
+        if self.editing or self.busy or self.game.winner or not self.is_computer():
+            return
+        generation=self.generation
+        def play():
+            if generation!=self.generation or self.busy or self.editing or self.game.winner or not self.is_computer():
+                return
+            self.busy=True
+            self.analysis.set(&#x27;Thinking...&#x27;)
+            snapshot=Game(dict(self.game.board),self.game.turn,self.game.forced,self.game.winner)
+            depth=self.depth.get()
+            cancel=self.search_cancel
+            results=Queue()
+            def worker():
+                try:
+                    results.put(search(snapshot,depth,cancel=cancel))
+                except Exception as error:
+                    results.put(error)
+            Thread(target=worker,daemon=True).start()
+            def poll():
+                if generation!=self.generation:
+                    return
+                try:
+                    result=results.get_nowait()
+                except Empty:
+                    self.root.after(20,poll)
+                    return
+                self.busy=False
+                if isinstance(result,Exception):
+                    if not isinstance(result,SearchCancelled):
+                        self.analysis.set(&#x27;Search failed; select a mode or start a new game.&#x27;)
+                        messagebox.showerror(&#x27;Search failed&#x27;,str(result))
+                    return
+                self.analysis.set(f&#x27;Depth {result.depth} | {result.stats.nodes:,} nodes | &#x27;
+                                  f&#x27;{result.stats.cutoffs:,} cutoffs | {result.stats.elapsed_seconds:.3f}s&#x27;)
+                if result.move is None:
+                    self.game.resolve_terminal()
+                    self.refresh()
+                else:
+                    self.animate(result.move)
+            poll()
+        self.root.after(350,play)
+
+    def close(self):
+        self.search_cancel.set()
+        self.generation+=1
+        self.root.destroy()
+
+    def open_library(self):
+        if self.busy or self.editing:
+            self.status.set(&#x27;Finish the move or start your custom position before opening the library.&#x27;)
+            return
+        self.search_cancel.set()
+        self.search_cancel=Event()
+        self.generation+=1
+        try:
+            LibraryDialog(self,Path(__file__).resolve().parent.parent/&#x27;data&#x27;/&#x27;positions.sqlite3&#x27;)
+        except (OSError,sqlite3.Error,ValueError) as error:
+            messagebox.showerror(&#x27;Unable to open library&#x27;,str(error))
+            self.schedule_ai()
+
+    def load(self):
+        path=filedialog.askopenfilename(filetypes=[(&#x27;Checkers saves&#x27;,&#x27;*.json *.txt&#x27;)])
+        if path:
+            try:
+                game=storage.load(path)
+            except (OSError,ValueError,TypeError) as error:
+                messagebox.showerror(&#x27;Unable to load&#x27;,str(error))
+                return
+            self.reset(game)
+
+    def save(self):
+        if self.busy:
+            self.status.set(&#x27;Wait for the current move to finish before saving.&#x27;)
+            return
+        path=filedialog.asksaveasfilename(defaultextension=&#x27;.json&#x27;,filetypes=[(&#x27;Checkers save&#x27;,&#x27;*.json&#x27;)])
+        if path:
+            try:
+                # Setup turn is a UI choice until Start position is pressed.
+                game=Game(dict(self.game.board),self.setup_turn.get()) if self.editing else self.game
+                storage.save(game,path)
+                self.status.set(&#x27;Game saved.&#x27;)
+            except (OSError,ValueError) as error:
+                messagebox.showerror(&#x27;Unable to save&#x27;,str(error))
+
+    def resign(self):
+        if not self.editing and not self.game.winner and not self.busy:
+            self.generation+=1
+            self.game.winner=&#x27;Black&#x27; if self.game.turn==&#x27;White&#x27; else &#x27;White&#x27;
+            self.game.forced=None
+            self.refresh()
+
+
+def main():
+    root=tk.Tk()
+    Application(root)
+    root.mainloop()
+
+
+if __name__==&#x27;__main__&#x27;:
+    main()</code></pre></details>
+<details id="databases-checkers-database-py"><summary>checkers/database.py</summary><a href="Code/Databases/checkers/database.py" aria-label="Raw checkers/database.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;SQLite position library. One transaction replaces a parent and all its pieces.&quot;&quot;&quot;
 from contextlib import contextmanager
 from dataclasses import dataclass
 from pathlib import Path
@@ -4031,7 +4052,7 @@ CREATE TABLE IF NOT EXISTS saved_games (
           (forced_x IS NOT NULL AND forced_y IS NOT NULL AND
            forced_x BETWEEN 0 AND 7 AND forced_y BETWEEN 0 AND 7 AND (forced_x+forced_y)%2=0))
 );
-CREATE TABLE IF NOT EXISTS pieces (
+<span id="databases-checkers-database-py-L28">CREATE TABLE IF NOT EXISTS pieces (</span>
     game_id INTEGER NOT NULL REFERENCES saved_games(id) ON DELETE CASCADE,
     x INTEGER NOT NULL CHECK(x BETWEEN 0 AND 7),
     y INTEGER NOT NULL CHECK(y BETWEEN 0 AND 7),
@@ -4147,8 +4168,8 @@ class PositionLibrary:
     def delete(self, position_id):
         with self._connection() as conn:
             if conn.execute(&#x27;DELETE FROM saved_games WHERE id=?&#x27;,(position_id,)).rowcount != 1:
-                raise KeyError(&#x27;Saved position no longer exists.&#x27;)
-</code></pre></div></details><details id="databases-checkers-heuristic-ai-py"><summary>checkers/heuristic_ai.py</summary><div class="excerpt"><a href="Code/Databases/checkers/heuristic_ai.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;A one-move heuristic opponent. No minimax or search enhancement yet.&quot;&quot;&quot;
+                raise KeyError(&#x27;Saved position no longer exists.&#x27;)</code></pre></details>
+<details id="databases-checkers-heuristic-ai-py"><summary>checkers/heuristic_ai.py</summary><a href="Code/Databases/checkers/heuristic_ai.py" aria-label="Raw checkers/heuristic_ai.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;A one-move heuristic opponent. No minimax or search enhancement yet.&quot;&quot;&quot;
 from random import Random
 from .model import Game
 
@@ -4172,8 +4193,8 @@ def choose_move(game, rng=None):
                  move.start[1] != (0 if piece.color == &#x27;White&#x27; else 7))
         scores.append((score, move))
     best = max(score for score, _ in scores)
-    return rng.choice([move for score, move in scores if score == best])
-</code></pre></div></details><details id="databases-checkers-library-ui-py"><summary>checkers/library_ui.py</summary><div class="excerpt"><a href="Code/Databases/checkers/library_ui.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Modal named-position library. SQLite access stays on the Tk main thread.&quot;&quot;&quot;
+    return rng.choice([move for score, move in scores if score == best])</code></pre></details>
+<details id="databases-checkers-library-ui-py"><summary>checkers/library_ui.py</summary><a href="Code/Databases/checkers/library_ui.py" aria-label="Raw checkers/library_ui.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Modal named-position library. SQLite access stays on the Tk main thread.&quot;&quot;&quot;
 import sqlite3
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -4261,8 +4282,8 @@ class LibraryDialog:
 
     def close(self):
         self.window.grab_release();self.window.destroy()
-        self.app.schedule_ai()
-</code></pre></div></details><details id="databases-checkers-model-py"><summary>checkers/model.py</summary><div class="excerpt"><a href="Code/Databases/checkers/model.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;American checkers rules; no window, disk access, or global mutable state.&quot;&quot;&quot;
+        self.app.schedule_ai()</code></pre></details>
+<details id="databases-checkers-model-py"><summary>checkers/model.py</summary><a href="Code/Databases/checkers/model.py" aria-label="Raw checkers/model.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;American checkers rules; no window, disk access, or global mutable state.&quot;&quot;&quot;
 from dataclasses import dataclass, field
 from typing import Optional
 
@@ -4344,8 +4365,8 @@ class Game:
 
     def resolve_terminal(self):
         if not self.legal_moves():
-            self.winner = &#x27;Black&#x27; if self.turn == &#x27;White&#x27; else &#x27;White&#x27;
-</code></pre></div></details><details id="databases-checkers-storage-py"><summary>checkers/storage.py</summary><div class="excerpt"><a href="Code/Databases/checkers/storage.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Validated JSON saves and read-only import of the original text format.&quot;&quot;&quot;
+            self.winner = &#x27;Black&#x27; if self.turn == &#x27;White&#x27; else &#x27;White&#x27;</code></pre></details>
+<details id="databases-checkers-storage-py"><summary>checkers/storage.py</summary><a href="Code/Databases/checkers/storage.py" aria-label="Raw checkers/storage.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Validated JSON saves and read-only import of the original text format.&quot;&quot;&quot;
 import json
 from pathlib import Path
 from .model import Game, Piece
@@ -4413,8 +4434,8 @@ def save(game, path):
         temporary.write_text(json.dumps(data, indent=2), encoding=&#x27;utf-8&#x27;)
         temporary.replace(path)
     finally:
-        temporary.unlink(missing_ok=True)
-</code></pre></div></details><details id="databases-checkers-view-py"><summary>checkers/view.py</summary><div class="excerpt"><a href="Code/Databases/checkers/view.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Canvas renderer: owns drawing objects and coordinate conversion.&quot;&quot;&quot;
+        temporary.unlink(missing_ok=True)</code></pre></details>
+<details id="databases-checkers-view-py"><summary>checkers/view.py</summary><a href="Code/Databases/checkers/view.py" aria-label="Raw checkers/view.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Canvas renderer: owns drawing objects and coordinate conversion.&quot;&quot;&quot;
 import tkinter as tk
 
 
@@ -4486,13 +4507,13 @@ class BoardView(tk.Canvas):
         for move in moves:
             x,y = self.center(move.end)
             radius = self.geometry()[2]*.12
-            self.overlays.append(self.create_oval(x-radius,y-radius,x+radius,y+radius,fill=&#x27;#f5bd4f&#x27;,outline=&#x27;&#x27;))
-</code></pre></div></details><details id="databases-run-checkers-py"><summary>run_checkers.py</summary><div class="excerpt"><a href="Code/Databases/run_checkers.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Launch from this folder with Python 3.10 or newer and Tkinter installed.&quot;&quot;&quot;
+            self.overlays.append(self.create_oval(x-radius,y-radius,x+radius,y+radius,fill=&#x27;#f5bd4f&#x27;,outline=&#x27;&#x27;))</code></pre></details>
+<details id="databases-run-checkers-py"><summary>run_checkers.py</summary><a href="Code/Databases/run_checkers.py" aria-label="Raw run_checkers.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Launch from this folder with Python 3.10 or newer and Tkinter installed.&quot;&quot;&quot;
 from checkers.app import main
 
 if __name__ == &#x27;__main__&#x27;:
-    main()
-</code></pre></div></details><details id="databases-tests-test-checkers-py"><summary>tests/test_checkers.py</summary><div class="excerpt"><a href="Code/Databases/tests/test_checkers.py">Open this file</a><pre tabindex="0"><code>import tempfile
+    main()</code></pre></details>
+<details id="databases-tests-test-checkers-py"><summary>tests/test_checkers.py</summary><a href="Code/Databases/tests/test_checkers.py" aria-label="Raw tests/test_checkers.py">Raw file</a><pre tabindex="0"><code>import tempfile
 import unittest
 from pathlib import Path
 from random import Random
@@ -4577,106 +4598,106 @@ class StorageTests(unittest.TestCase):
 
 
 if __name__==&#x27;__main__&#x27;:
-    unittest.main()
-</code></pre></div></details><details id="databases-tests-test-database-py"><summary>tests/test_database.py</summary><div class="excerpt"><a href="Code/Databases/tests/test_database.py">Open this file</a><pre tabindex="0"><code>import sqlite3
-import tempfile
-import unittest
-from pathlib import Path
-from checkers.database import PositionLibrary
-from checkers.model import Game, Piece, Move
-
-
-class DatabaseTests(unittest.TestCase):
-    def setUp(self):
-        self.temp=tempfile.TemporaryDirectory()
-        self.path=Path(self.temp.name)/&#x27;positions.sqlite3&#x27;
-        self.library=PositionLibrary(self.path)
-
-    def tearDown(self):self.temp.cleanup()
-
-    def test_create_read_update_delete_across_connections(self):
-        game=Game.standard()
-        id=self.library.save(&#x27;Opening&#x27;,game,&#x27;Computer Black&#x27;,4)
-        reopened=PositionLibrary(self.path)
-        saved=reopened.load(id)
-        self.assertEqual((saved.game,saved.opponent,saved.depth),(game,&#x27;Computer Black&#x27;,4))
-        game.apply(game.legal_moves()[0])
-        self.assertEqual(reopened.save(&#x27;After one move&#x27;,game,&#x27;Two players&#x27;,2,id),id)
-        self.assertEqual(reopened.load(id).game,game)
-        self.assertEqual(reopened.list_positions()[0][&#x27;piece_count&#x27;],24)
-        reopened.delete(id)
-        self.assertEqual(reopened.list_positions(),[])
-        with self.library._connection() as conn:self.assertEqual(conn.execute(&#x27;SELECT count(*) FROM pieces&#x27;).fetchone()[0],0)
-
-    def test_capture_continuation_and_resignation_round_trip(self):
-        game=Game({(0,0):Piece(&#x27;White&#x27;),(1,1):Piece(&#x27;Black&#x27;),(3,3):Piece(&#x27;Black&#x27;)})
-        game.apply(Move((0,0),(2,2),(1,1)))
-        id=self.library.save(&#x27;Chain&#x27;,game)
-        self.assertEqual(self.library.load(id).game,game)
-        resigned=Game.standard();resigned.winner=&#x27;Black&#x27;
-        id=self.library.save(&#x27;Resigned&#x27;,resigned)
-        self.assertEqual(self.library.load(id).game.winner,&#x27;Black&#x27;)
-        self.assertEqual(self.library.load(id).game.legal_moves(),[])
-
-    def test_names_are_bound_values_and_duplicates_do_not_overwrite(self):
-        name=&quot;Robert&#x27;); DROP TABLE pieces;--&quot;
-        id=self.library.save(name,Game.standard())
-        self.assertEqual(self.library.load(id).name,name)
-        with self.assertRaises(sqlite3.IntegrityError):self.library.save(name,Game.standard())
-        self.assertEqual(len(self.library.list_positions()),1)
-
-    def test_failed_piece_write_rolls_back_replacement(self):
-        original=Game.standard();id=self.library.save(&#x27;Original&#x27;,original)
-        with self.library._connection() as conn:
-            conn.execute(&quot;CREATE TRIGGER reject_piece BEFORE INSERT ON pieces BEGIN SELECT RAISE(ABORT,&#x27;test rejection&#x27;); END&quot;)
-        altered=Game.standard();altered.apply(altered.legal_moves()[0])
-        with self.assertRaises(sqlite3.IntegrityError):self.library.save(&#x27;Changed&#x27;,altered,position_id=id)
-        saved=self.library.load(id)
-        self.assertEqual((saved.name,saved.game),(&#x27;Original&#x27;,original))
-
-    def test_schema_constraints_and_foreign_keys(self):
-        with self.library._connection() as conn:
-            with self.assertRaises(sqlite3.IntegrityError):
-                conn.execute(&quot;INSERT INTO pieces VALUES(999,0,0,&#x27;White&#x27;,0)&quot;)
-        id=self.library.save(&#x27;Valid&#x27;,Game.standard())
-        for values in [(id,1,0,&#x27;White&#x27;,0),(id,8,0,&#x27;White&#x27;,0),(id,0,0,&#x27;Orange&#x27;,0),(id,0,0,&#x27;White&#x27;,2)]:
-            with self.subTest(values=values),self.library._connection() as conn:
-                with self.assertRaises(sqlite3.IntegrityError):conn.execute(&#x27;INSERT INTO pieces VALUES(?,?,?,?,?)&#x27;,values)
-
-    def test_invalid_state_and_missing_id_fail_without_mutation(self):
-        for name,game,mode,depth in [(&#x27;&#x27;,Game.standard(),&#x27;Two players&#x27;,3),(&#x27;X&#x27;,Game(),&#x27;Two players&#x27;,3),
-                                    (&#x27;X&#x27;,Game.standard(),&#x27;Invalid&#x27;,3),(&#x27;X&#x27;,Game.standard(),&#x27;Two players&#x27;,True),
-                                    (&#x27;X&#x27;,Game.standard(),&#x27;Two players&#x27;,5)]:
-            with self.subTest(name=name,mode=mode,depth=depth),self.assertRaises(ValueError):self.library.save(name,game,mode,depth)
-        with self.assertRaises(KeyError):self.library.load(42)
-        with self.assertRaises(KeyError):self.library.delete(42)
-        with self.assertRaises(KeyError):self.library.save(&#x27;Missing&#x27;,Game.standard(),position_id=42)
-        self.assertEqual(self.library.list_positions(),[])
-
-    def test_load_revalidates_tampered_cross_row_state(self):
-        id=self.library.save(&#x27;Corrupted&#x27;,Game.standard())
-        with self.library._connection() as conn:conn.execute(&#x27;DELETE FROM pieces WHERE game_id=?&#x27;,(id,))
-        with self.assertRaises(ValueError):self.library.load(id)
-
-    def test_unknown_schema_is_rejected(self):
-        with self.library._connection() as conn:conn.execute(&#x27;PRAGMA user_version=99&#x27;)
-        with self.assertRaises(ValueError):PositionLibrary(self.path)
-
-    def test_load_rejects_bypassed_rank_and_continuation_constraints(self):
-        id=self.library.save(&#x27;Tampered&#x27;,Game.standard())
-        with self.library._connection() as conn:
-            conn.execute(&#x27;PRAGMA ignore_check_constraints=ON&#x27;)
-            conn.execute(&#x27;UPDATE pieces SET king=2 WHERE game_id=? AND x=0 AND y=0&#x27;,(id,))
-        with self.assertRaises(ValueError):self.library.load(id)
-        with self.library._connection() as conn:
-            conn.execute(&#x27;PRAGMA ignore_check_constraints=ON&#x27;)
-            conn.execute(&#x27;UPDATE pieces SET king=0 WHERE game_id=?&#x27;,(id,))
-            conn.execute(&#x27;UPDATE saved_games SET forced_y=2 WHERE id=?&#x27;,(id,))
-        with self.assertRaises(ValueError):self.library.load(id)
-
-
-if __name__==&#x27;__main__&#x27;:unittest.main()
-</code></pre></div></details><details id="databases-tests-test-interface-py"><summary>tests/test_interface.py</summary><div class="excerpt"><a href="Code/Databases/tests/test_interface.py">Open this file</a><pre tabindex="0"><code>&quot;&quot;&quot;Tk integration checks; skipped automatically when Tk cannot open a display.&quot;&quot;&quot;
+    unittest.main()</code></pre></details>
+<details id="databases-tests-test-database-py"><summary>tests/test_database.py</summary><a href="Code/Databases/tests/test_database.py" aria-label="Raw tests/test_database.py">Raw file</a><pre tabindex="0"><code>import sqlite3
+import tempfile
+import unittest
+from pathlib import Path
+from checkers.database import PositionLibrary
+from checkers.model import Game, Piece, Move
+
+
+class DatabaseTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.path=Path(self.temp.name)/&#x27;positions.sqlite3&#x27;
+        self.library=PositionLibrary(self.path)
+
+    def tearDown(self):self.temp.cleanup()
+
+    def test_create_read_update_delete_across_connections(self):
+        game=Game.standard()
+        id=self.library.save(&#x27;Opening&#x27;,game,&#x27;Computer Black&#x27;,4)
+        reopened=PositionLibrary(self.path)
+        saved=reopened.load(id)
+        self.assertEqual((saved.game,saved.opponent,saved.depth),(game,&#x27;Computer Black&#x27;,4))
+        game.apply(game.legal_moves()[0])
+        self.assertEqual(reopened.save(&#x27;After one move&#x27;,game,&#x27;Two players&#x27;,2,id),id)
+        self.assertEqual(reopened.load(id).game,game)
+        self.assertEqual(reopened.list_positions()[0][&#x27;piece_count&#x27;],24)
+        reopened.delete(id)
+        self.assertEqual(reopened.list_positions(),[])
+        with self.library._connection() as conn:self.assertEqual(conn.execute(&#x27;SELECT count(*) FROM pieces&#x27;).fetchone()[0],0)
+
+    def test_capture_continuation_and_resignation_round_trip(self):
+        game=Game({(0,0):Piece(&#x27;White&#x27;),(1,1):Piece(&#x27;Black&#x27;),(3,3):Piece(&#x27;Black&#x27;)})
+        game.apply(Move((0,0),(2,2),(1,1)))
+        id=self.library.save(&#x27;Chain&#x27;,game)
+        self.assertEqual(self.library.load(id).game,game)
+        resigned=Game.standard();resigned.winner=&#x27;Black&#x27;
+        id=self.library.save(&#x27;Resigned&#x27;,resigned)
+        self.assertEqual(self.library.load(id).game.winner,&#x27;Black&#x27;)
+        self.assertEqual(self.library.load(id).game.legal_moves(),[])
+
+    def test_names_are_bound_values_and_duplicates_do_not_overwrite(self):
+        name=&quot;Robert&#x27;); DROP TABLE pieces;--&quot;
+        id=self.library.save(name,Game.standard())
+        self.assertEqual(self.library.load(id).name,name)
+        with self.assertRaises(sqlite3.IntegrityError):self.library.save(name,Game.standard())
+        self.assertEqual(len(self.library.list_positions()),1)
+
+<span id="databases-tests-test-database-py-L48">    def test_failed_piece_write_rolls_back_replacement(self):</span>
+        original=Game.standard();id=self.library.save(&#x27;Original&#x27;,original)
+        with self.library._connection() as conn:
+            conn.execute(&quot;CREATE TRIGGER reject_piece BEFORE INSERT ON pieces BEGIN SELECT RAISE(ABORT,&#x27;test rejection&#x27;); END&quot;)
+        altered=Game.standard();altered.apply(altered.legal_moves()[0])
+        with self.assertRaises(sqlite3.IntegrityError):self.library.save(&#x27;Changed&#x27;,altered,position_id=id)
+        saved=self.library.load(id)
+        self.assertEqual((saved.name,saved.game),(&#x27;Original&#x27;,original))
+
+    def test_schema_constraints_and_foreign_keys(self):
+        with self.library._connection() as conn:
+            with self.assertRaises(sqlite3.IntegrityError):
+                conn.execute(&quot;INSERT INTO pieces VALUES(999,0,0,&#x27;White&#x27;,0)&quot;)
+        id=self.library.save(&#x27;Valid&#x27;,Game.standard())
+        for values in [(id,1,0,&#x27;White&#x27;,0),(id,8,0,&#x27;White&#x27;,0),(id,0,0,&#x27;Orange&#x27;,0),(id,0,0,&#x27;White&#x27;,2)]:
+            with self.subTest(values=values),self.library._connection() as conn:
+                with self.assertRaises(sqlite3.IntegrityError):conn.execute(&#x27;INSERT INTO pieces VALUES(?,?,?,?,?)&#x27;,values)
+
+    def test_invalid_state_and_missing_id_fail_without_mutation(self):
+        for name,game,mode,depth in [(&#x27;&#x27;,Game.standard(),&#x27;Two players&#x27;,3),(&#x27;X&#x27;,Game(),&#x27;Two players&#x27;,3),
+                                    (&#x27;X&#x27;,Game.standard(),&#x27;Invalid&#x27;,3),(&#x27;X&#x27;,Game.standard(),&#x27;Two players&#x27;,True),
+                                    (&#x27;X&#x27;,Game.standard(),&#x27;Two players&#x27;,5)]:
+            with self.subTest(name=name,mode=mode,depth=depth),self.assertRaises(ValueError):self.library.save(name,game,mode,depth)
+        with self.assertRaises(KeyError):self.library.load(42)
+        with self.assertRaises(KeyError):self.library.delete(42)
+        with self.assertRaises(KeyError):self.library.save(&#x27;Missing&#x27;,Game.standard(),position_id=42)
+        self.assertEqual(self.library.list_positions(),[])
+
+    def test_load_revalidates_tampered_cross_row_state(self):
+        id=self.library.save(&#x27;Corrupted&#x27;,Game.standard())
+        with self.library._connection() as conn:conn.execute(&#x27;DELETE FROM pieces WHERE game_id=?&#x27;,(id,))
+        with self.assertRaises(ValueError):self.library.load(id)
+
+    def test_unknown_schema_is_rejected(self):
+        with self.library._connection() as conn:conn.execute(&#x27;PRAGMA user_version=99&#x27;)
+        with self.assertRaises(ValueError):PositionLibrary(self.path)
+
+    def test_load_rejects_bypassed_rank_and_continuation_constraints(self):
+        id=self.library.save(&#x27;Tampered&#x27;,Game.standard())
+        with self.library._connection() as conn:
+            conn.execute(&#x27;PRAGMA ignore_check_constraints=ON&#x27;)
+            conn.execute(&#x27;UPDATE pieces SET king=2 WHERE game_id=? AND x=0 AND y=0&#x27;,(id,))
+        with self.assertRaises(ValueError):self.library.load(id)
+        with self.library._connection() as conn:
+            conn.execute(&#x27;PRAGMA ignore_check_constraints=ON&#x27;)
+            conn.execute(&#x27;UPDATE pieces SET king=0 WHERE game_id=?&#x27;,(id,))
+            conn.execute(&#x27;UPDATE saved_games SET forced_y=2 WHERE id=?&#x27;,(id,))
+        with self.assertRaises(ValueError):self.library.load(id)
+
+
+if __name__==&#x27;__main__&#x27;:unittest.main()</code></pre></details>
+<details id="databases-tests-test-interface-py"><summary>tests/test_interface.py</summary><a href="Code/Databases/tests/test_interface.py" aria-label="Raw tests/test_interface.py">Raw file</a><pre tabindex="0"><code>&quot;&quot;&quot;Tk integration checks; skipped automatically when Tk cannot open a display.&quot;&quot;&quot;
 import time
 import tkinter as tk
 import unittest
@@ -4754,8 +4775,8 @@ class InterfaceTests(unittest.TestCase):
             self.assertFalse(self.app.busy)
 
 
-if __name__==&#x27;__main__&#x27;: unittest.main()
-</code></pre></div></details><details id="databases-tests-test-library-ui-py"><summary>tests/test_library_ui.py</summary><div class="excerpt"><a href="Code/Databases/tests/test_library_ui.py">Open this file</a><pre tabindex="0"><code>import tempfile
+if __name__==&#x27;__main__&#x27;: unittest.main()</code></pre></details>
+<details id="databases-tests-test-library-ui-py"><summary>tests/test_library_ui.py</summary><a href="Code/Databases/tests/test_library_ui.py" aria-label="Raw tests/test_library_ui.py">Raw file</a><pre tabindex="0"><code>import tempfile
 import tkinter as tk
 import unittest
 from pathlib import Path
@@ -4816,8 +4837,8 @@ class LibraryInterfaceTests(unittest.TestCase):
         self.assertEqual(self.dialog.library.list_positions(),[])
 
 
-if __name__==&#x27;__main__&#x27;:unittest.main()
-</code></pre></div></details><details id="databases-tests-test-search-py"><summary>tests/test_search.py</summary><div class="excerpt"><a href="Code/Databases/tests/test_search.py">Open this file</a><pre tabindex="0"><code>import unittest
+if __name__==&#x27;__main__&#x27;:unittest.main()</code></pre></details>
+<details id="databases-tests-test-search-py"><summary>tests/test_search.py</summary><a href="Code/Databases/tests/test_search.py" aria-label="Raw tests/test_search.py">Raw file</a><pre tabindex="0"><code>import unittest
 from random import Random
 from threading import Event
 from checkers.model import Game, Piece, Move
@@ -4898,6 +4919,8 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(search(game,2).move,search(game,2).move)
 
 
-if __name__==&#x27;__main__&#x27;: unittest.main()
-</code></pre></div></details></section></main>
-<footer><span>Phillip Gooden · CS 499 · December 2026</span><a href="https://github.com/ComputPhillip/cs499-eportfolio">GitHub repository</a></footer></body></html>
+if __name__==&#x27;__main__&#x27;: unittest.main()</code></pre></details>
+</section>
+</main>
+</body>
+</html>

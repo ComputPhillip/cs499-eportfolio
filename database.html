@@ -1,39 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="In July 2026, I modified a Python checkers game for IT 450 that saved to one text file (Gooden, 2026a). I chose checkers because I like computer graphics and wanted to understand what makes a highlighted move legal. First, I separated the rules from the graphics and controls. Next, I added minimax with alpha-beta pruning. On November 1, I added the SQLite library described in my Week One paper so a player could return to a named position (Gooden, 2026b)."><title>Databases | Phillip Gooden</title>
-<link rel="stylesheet" href="styles.css"><script src="portfolio.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap">
-<div class="top"><a class="brand" href="index.html">Phillip Gooden</a><span class="course">Computer Science · Southern New Hampshire University</span></div>
-<nav aria-label="Portfolio"><a href="index.html">Self-assessment</a><a href="review.html">Code review</a><a href="software.html">Software design</a><a href="algorithms.html">Algorithms</a><a href="database.html" aria-current="page">Databases</a><a href="downloads.html">Files</a></nav></div></header>
-<main id="main"><h1>Databases</h1><div class="columns"><article class="copy"><p>In July 2026, I modified a Python checkers game for IT 450 that saved to one text file (Gooden, 2026a). I chose checkers because I like computer graphics and wanted to understand what makes a highlighted move legal. First, I separated the rules from the graphics and controls. Next, I added minimax with alpha-beta pruning. On November 1, I added the SQLite library described in my Week One paper so a player could return to a named position (Gooden, 2026b).</p><p>A board saved halfway through a double jump gave me a good test. When I loaded it, the same piece still had to finish the turn. I used one table for the game settings and another for its pieces. Using the game ID and square together as a key keeps two pieces from occupying one square in a save. I also pass names as query parameters so SQLite treats a player’s entry as text.</p><p>The hardest part was replacing a save safely. I put the name change and piece updates in one transaction so they would succeed or fail together (SQLite, n.d.). My instructor’s feedback singled out the rollback test, so I followed the player’s experience through the failure. After forcing a piece insert to fail, I reopened the save and found the original name and board. All 31 tests passed. I met my Module One goals for database tools and data protection. My exchange with Professor Phillips in the code review is where I show how I used feedback from someone else.</p></article><aside class="side"><h2>Project files</h2><ul><li><a href="Documents/Milestone_Four_Database_Gooden.docx">Download the narrative (Word)</a></li><li><a href="downloads/databases.zip">Download this version (ZIP)</a></li><li><a href="downloads/original-checkers.zip">Download the IT 450 original (ZIP)</a></li><li><a href="source.html#databases">Browse this version’s source</a></li></ul></aside></div><section class="section copy"><h2>Inside the code</h2><details><summary>Original text-file save</summary><div class="excerpt"><pre tabindex="0"><code>    def SaveSetupToFile(s):   #method writes the tiles array to file checkers.txt
-        # can have a dialog box to ask for the text file name to save to
-        saveFile = open (&#x27;checkers.txt&#x27; , &#x27;w&#x27;) #opens file to write
-        for i in range(s.BoardDimension):
-            for j in range(s.BoardDimension):
-                if (s.tiles[i][j].isPiece):
-                    i_string = str(i)
-                    j_string = str(j)
-                    saveFile.write(i_string + j_string + str(s.tiles[i][j].pieceColour)[0] + \
-                                   str(s.tiles[i][j].pieceRank)[0] + &quot;\n&quot;)
-        saveFile.write(s.pTurn[0]) #saves whose turn it is too
-        tkMessageBox.showinfo(&quot;Saved Complete&quot;, &quot;Game setup was saved to checkers.txt&quot;)
-        saveFile.close()
-
-##########################
-#Function LoadSetupFromFile(s) corresponds to Requirement 1.2</code></pre><a href="source.html#original-checkers-v24-py">Read Checkers_v24.py</a></div></details><details><summary>How a piece belongs to a saved game</summary><div class="excerpt"><pre tabindex="0"><code>CREATE TABLE IF NOT EXISTS pieces (
-    game_id INTEGER NOT NULL REFERENCES saved_games(id) ON DELETE CASCADE,
-    x INTEGER NOT NULL CHECK(x BETWEEN 0 AND 7),
-    y INTEGER NOT NULL CHECK(y BETWEEN 0 AND 7),
-    color TEXT NOT NULL CHECK(color IN (&#x27;White&#x27;,&#x27;Black&#x27;)),
-    king INTEGER NOT NULL CHECK(king IN (0,1)),
-    PRIMARY KEY(game_id,x,y),
-    CHECK((x+y)%2=0),
-    CHECK(king=1 OR NOT ((color=&#x27;White&#x27; AND y=7) OR (color=&#x27;Black&#x27; AND y=0)))</code></pre><a href="source.html#databases-checkers-database-py">Read database.py</a></div></details><details><summary>What the rollback test restores</summary><div class="excerpt"><pre tabindex="0"><code>    def test_failed_piece_write_rolls_back_replacement(self):
-        original=Game.standard();id=self.library.save(&#x27;Original&#x27;,original)
-        with self.library._connection() as conn:
-            conn.execute(&quot;CREATE TRIGGER reject_piece BEFORE INSERT ON pieces BEGIN SELECT RAISE(ABORT,&#x27;test rejection&#x27;); END&quot;)
-        altered=Game.standard();altered.apply(altered.legal_moves()[0])
-        with self.assertRaises(sqlite3.IntegrityError):self.library.save(&#x27;Changed&#x27;,altered,position_id=id)
-        saved=self.library.load(id)
-        self.assertEqual((saved.name,saved.game),(&#x27;Original&#x27;,original))</code></pre><a href="source.html#databases-tests-test-database-py">Read test_database.py</a></div></details></section><section class="refs section"><h2>References</h2><p>Gooden, P. (2026a, July 26). <i>Final project milestone two: Modifying checker code</i> [Unpublished course assignment]. Southern New Hampshire University.</p><p>Gooden, P. (2026b, November 1). <i>Checkers algorithms and database enhancements</i> [Unpublished course assignment]. Southern New Hampshire University.</p><p>SQLite. (n.d.). <i>SQLite is transactional</i>. <a href="https://www.sqlite.org/transactional.html">https://www.sqlite.org/transactional.html</a></p></section></main>
-<footer><span>Phillip Gooden · CS 499 · December 2026</span><a href="https://github.com/ComputPhillip/cs499-eportfolio">GitHub repository</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Databases | Phillip Gooden</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <strong>Phillip Gooden · CS 499</strong>
+  <nav aria-label="Portfolio"><a href="index.html">Self-assessment</a> <a href="review.html">Code review</a> <a href="software.html">Software design</a> <a href="algorithms.html">Algorithms</a> <a href="database.html" aria-current="page">Databases</a> <a href="downloads.html">Files</a></nav>
+</header>
+<main id="main">
+  <h1>Databases</h1>
+  <p>My July 2026 IT 450 game saved one board to a text file. After separating the rules from the graphics and adding search, I built a SQLite library so players could name a position and come back to it. A save made during a double jump also had to remember which piece was required to move next.</p>
+<p>One table stores each game’s settings. A second stores its pieces, using the game ID and board coordinates as a key. This keeps two pieces from sharing a square in a save. I pass save names as query parameters so SQLite treats what a player types as a value.</p>
+<p>My instructor highlighted the rollback test during review. I forced a piece insert to fail while replacing a save, then reopened it. The original name and board were both there because the updates shared one transaction. All 31 tests passed.</p><h2>Code</h2><ul><li><a href="source.html#original-checkers-v24-py-L705">Original text-file save</a></li><li><a href="source.html#databases-checkers-database-py-L28">Saved pieces table</a></li><li><a href="source.html#databases-tests-test-database-py-L48">Failed update test</a></li></ul><p class="links"><a href="downloads/databases.zip">Project (ZIP)</a><a href="Documents/Milestone_Four_Database_Gooden.docx">Narrative (Word)</a></p>
+</main>
+</body>
+</html>

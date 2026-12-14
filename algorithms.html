@@ -1,62 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="My July 2026 IT 450 checkers game gave the computer a short list of moves and let it pick one at random. After separating the rules from the graphics, I added minimax with alpha-beta pruning in November. I kept the game in my portfolio because I could set up the same board twice and see how much work it took the computer to choose a move (Gooden, 2026)."><title>Algorithms and data structures | Phillip Gooden</title>
-<link rel="stylesheet" href="styles.css"><script src="portfolio.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap">
-<div class="top"><a class="brand" href="index.html">Phillip Gooden</a><span class="course">Computer Science · Southern New Hampshire University</span></div>
-<nav aria-label="Portfolio"><a href="index.html">Self-assessment</a><a href="review.html">Code review</a><a href="software.html">Software design</a><a href="algorithms.html" aria-current="page">Algorithms</a><a href="database.html">Databases</a><a href="downloads.html">Files</a></nav></div></header>
-<main id="main"><h1>Algorithms and data structures</h1><div class="columns"><article class="copy"><p>My July 2026 IT 450 checkers game gave the computer a short list of moves and let it pick one at random. After separating the rules from the graphics, I added minimax with alpha-beta pruning in November. I kept the game in my portfolio because I could set up the same board twice and see how much work it took the computer to choose a move (Gooden, 2026).</p><p>The hardest position to get right was a double jump. The same piece has to jump again, so I count search depth in completed turns. My instructor’s feedback helped me see that I needed to explain what would go wrong otherwise. Stopping after the first jump could make the opponent appear to have a turn it never gets. Each possible move gets its own copy of the board, a dictionary keyed by square. Copying costs memory, but I can explore a jump without changing the current game.</p><p>I compared ordinary minimax with a version that skips branches once they can’t change the decision. Across three boards at three depths, the searches returned the same score and chose the same move in all nine comparisons. At depth four, the opening fell from 1,828 positions examined to 459. The forced-capture board took three either way. All 20 tests passed. I met my goal of evaluating an algorithm and explaining its trade-offs. Measuring playing strength would take full games. I saved the data protection goal for the database work.</p></article><aside class="side"><h2>Project files</h2><ul><li><a href="Documents/Milestone_Three_Algorithms_Gooden.docx">Download the narrative (Word)</a></li><li><a href="downloads/algorithms.zip">Download this version (ZIP)</a></li><li><a href="downloads/original-checkers.zip">Download the IT 450 original (ZIP)</a></li><li><a href="source.html#algorithms">Browse this version’s source</a></li></ul></aside></div><section class="section copy"><h2>Positions examined at four turns</h2><div class="table"><table><thead><tr><th scope="col">Starting board</th><th scope="col">Minimax</th><th scope="col">With pruning</th></tr></thead><tbody><tr><th scope="row">Opening</th><td>1,828</td><td>459</td></tr><tr><th scope="row">Midgame</th><td>1,580</td><td>281</td></tr><tr><th scope="row">Forced double jump</th><td>3</td><td>3</td></tr></tbody></table></div><a href="source.html#algorithms-benchmarks-search-results-csv">See the results for all three depths</a></section><section class="section copy"><h2>Inside the code</h2><details><summary>Original opponent’s move selection</summary><div class="excerpt"><pre tabindex="0"><code>                s.badMoves.append(move)
-        s.removeBadMoves()
-
-        #Promotes moves which does not endanger itself needlessly
-        for move in s.moves:
-            if not s.isMoveSafe(move):
-                s.badMoves.append(move)
-        s.removeBadMoves()
-        
-        #should implement the next part to pick at random from the remaining moves (does not do this)
-        #performs the select and move action for the computer
-        m = randrange(0,len(s.moves))
-        if s.selectedTileAt == []:
-            s.Action(s.moves[m][0],s.moves[m][1])
-        s.Action(s.moves[m][2],s.moves[m][3])
-</code></pre><a href="source.html#original-checkers-v24-py">Read Checkers_v24.py</a></div></details><details><summary>How search counts turns and prunes a branch</summary><div class="excerpt"><pre tabindex="0"><code>        if remaining &lt;= 0 and state.forced is None:
-            stats.leaves += 1
-            return evaluate(state, perspective), None
-        maximizing = state.turn == perspective
-        best_score, best_move = (-inf if maximizing else inf), None
-        for move in ordered_moves(state, moves):
-            # Immutable pieces are shared; mutable board dictionaries are copied.
-            child = Game(dict(state.board), state.turn, state.forced, state.winner)
-            child.apply(move)
-            child_depth = remaining - int(child.turn != state.turn)
-            score, _ = visit(child, child_depth, alpha, beta)
-            if best_move is None or (score &gt; best_score if maximizing else score &lt; best_score):
-                best_score, best_move = score, move
-            if maximizing:
-                alpha = max(alpha, best_score)
-            else:
-                beta = min(beta, best_score)
-            if pruning and alpha &gt;= beta:
-                stats.cutoffs += 1
-                break
-        return best_score, best_move</code></pre><a href="source.html#algorithms-checkers-ai-py">Read ai.py</a></div></details><details><summary>How the two searches are compared</summary><div class="excerpt"><pre tabindex="0"><code>    if args.repeats&lt;1: parser.error(&#x27;repeats must be positive&#x27;)
-    rows=[]
-    for name,game in positions().items():
-        for depth in (2,3,4):
-            pair=[]
-            for pruning in (False,True):
-                runs=[search(game,depth,pruning=pruning) for _ in range(args.repeats)]
-                result=runs[0]
-                pair.append(result)
-                rows.append(dict(position=name,depth=depth,algorithm=&#x27;alpha_beta&#x27; if pruning else &#x27;minimax&#x27;,
-                                 score=result.score,move=str(result.move),nodes=result.stats.nodes,
-                                 leaves=result.stats.leaves,cutoffs=result.stats.cutoffs,
-                                 median_seconds=round(median(r.stats.elapsed_seconds for r in runs),6),
-                                 repeats=args.repeats,python=platform.python_version(),platform=platform.platform()))
-            assert (pair[0].score,pair[0].move)==(pair[1].score,pair[1].move)
-            print(f&#x27;{name} depth {depth}: {pair[0].stats.nodes} -&gt; {pair[1].stats.nodes} nodes; scores/moves agree&#x27;)
-    path=Path(args.output); path.parent.mkdir(parents=True,exist_ok=True)
-    with path.open(&#x27;w&#x27;,newline=&#x27;&#x27;,encoding=&#x27;utf-8&#x27;) as stream:
-        writer=csv.DictWriter(stream,fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)</code></pre><a href="source.html#algorithms-benchmark-search-py">Read benchmark_search.py</a></div></details></section><section class="refs section"><h2>References</h2><p>Gooden, P. (2026, November 1). <i>Checkers algorithms and database enhancements</i> [Unpublished course assignment]. Southern New Hampshire University.</p></section></main>
-<footer><span>Phillip Gooden · CS 499 · December 2026</span><a href="https://github.com/ComputPhillip/cs499-eportfolio">GitHub repository</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Algorithms and data structures | Phillip Gooden</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <strong>Phillip Gooden · CS 499</strong>
+  <nav aria-label="Portfolio"><a href="index.html">Self-assessment</a> <a href="review.html">Code review</a> <a href="software.html">Software design</a> <a href="algorithms.html" aria-current="page">Algorithms</a> <a href="database.html">Databases</a> <a href="downloads.html">Files</a></nav>
+</header>
+<main id="main">
+  <h1>Algorithms and data structures</h1>
+  <p>The computer opponent in my IT 450 game picked randomly from a filtered list of moves. In November 2026, I added minimax search with alpha-beta pruning. I could use the same board to compare both searches and count how many positions each examined.</p>
+<p>In a double jump, the same piece moves twice. The search counts a turn only after the last jump. My instructor’s feedback helped me explain why stopping after the first jump would give the other player a turn too soon. I store pieces in a dictionary keyed by square. Copying the dictionary takes extra memory, but it lets me explore each move independently.</p>
+<p>Across three boards at three depths, pruning produced the same move and score as plain minimax in all nine comparisons. All 20 tests passed. The benchmark measures search work. Measuring playing strength would take full games.</p><h2>Positions examined at depth four</h2><table class="numbers"><thead><tr><th scope="col">Board</th><th scope="col">Minimax</th><th scope="col">With pruning</th></tr></thead><tbody><tr><th scope="row">Opening</th><td>1,828</td><td>459</td></tr><tr><th scope="row">Midgame</th><td>1,580</td><td>281</td></tr><tr><th scope="row">Double jump</th><td>3</td><td>3</td></tr></tbody></table><h2>Code</h2><ul><li><a href="source.html#original-checkers-v24-py-L136">Original move selection</a></li><li><a href="source.html#algorithms-checkers-ai-py-L44">Minimax search</a></li><li><a href="source.html#algorithms-benchmarks-search-results-csv">Full benchmark results</a></li></ul><p class="links"><a href="downloads/algorithms.zip">Project (ZIP)</a><a href="Documents/Milestone_Three_Algorithms_Gooden.docx">Narrative (Word)</a></p>
+</main>
+</body>
+</html>

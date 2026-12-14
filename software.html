@@ -1,46 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="In July 2026, I modified a Python checkers game for IT 450 (Gooden, 2026). I chose it for my portfolio because I like computer graphics and wanted to understand what happens between clicking a piece and seeing its legal moves light up. In the original game, a tile held information about a piece and also drew it. Changing a capture meant working through both jobs at once."><title>Software design and engineering | Phillip Gooden</title>
-<link rel="stylesheet" href="styles.css"><script src="portfolio.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header><div class="wrap">
-<div class="top"><a class="brand" href="index.html">Phillip Gooden</a><span class="course">Computer Science · Southern New Hampshire University</span></div>
-<nav aria-label="Portfolio"><a href="index.html">Self-assessment</a><a href="review.html">Code review</a><a href="software.html" aria-current="page">Software design</a><a href="algorithms.html">Algorithms</a><a href="database.html">Databases</a><a href="downloads.html">Files</a></nav></div></header>
-<main id="main"><h1>Software design and engineering</h1><div class="columns"><article class="copy"><p>In July 2026, I modified a Python checkers game for IT 450 (Gooden, 2026). I chose it for my portfolio because I like computer graphics and wanted to understand what happens between clicking a piece and seeing its legal moves light up. In the original game, a tile held information about a piece and also drew it. Changing a capture meant working through both jobs at once.</p><p>For my first CS 499 enhancement, I moved the rules into a model that can run without a window. A move records where a piece starts, where it lands, and which square it jumps. This fixed a bug I could easily miss by watching the board. The original capture code divided the coordinates and tried to use the decimal result as a list index. Keeping the captured square as a pair of integers let me test exactly which piece should disappear.</p><p>My code review feedback confirmed that I had explained the design changes clearly. For the final version, I included an example a player could check, too. Resizing the window used to hide the turn message. I adjusted the layout and added a test at the default and minimum window sizes. All 15 tests passed. The separate rules and display show how I met my software design goal, and the tests show how I evaluated the change. I left the algorithm efficiency goal for the next stage, where I could measure the computer’s search.</p></article><aside class="side"><h2>Project files</h2><ul><li><a href="Documents/Milestone_Two_Software_Design_Gooden.docx">Download the narrative (Word)</a></li><li><a href="downloads/software-design.zip">Download this version (ZIP)</a></li><li><a href="downloads/original-checkers.zip">Download the IT 450 original (ZIP)</a></li><li><a href="source.html#software-design">Browse this version’s source</a></li></ul></aside></div><section class="section copy"><h2>Inside the code</h2><details><summary>Original capture calculation</summary><div class="excerpt"><pre tabindex="0"><code>        s.tiles[X][Y] = Tile(s.win,X,Y,True,s.tiles[X][Y].pieceColour,s.tiles[X][Y].pieceRank)
-        s.tiles[x][y] = Tile(s.win,x,y,isPiece=False)
-        if X-x == 2 or X-x == -2:
-            if s.numColour(s.tiles[x+(X-x)/2][y+(Y-y)/2].pieceColour) == 1:
-                tkMessageBox.showinfo(&quot;Winner&quot;, str(s.tiles[X][Y].pieceColour) + &#x27; Wins!&#x27;)
-                #+-updated to allow another game to be played after a winner is declared
-                s.state = &#x27;CustomSetup&#x27;
-                s.SetButtons()</code></pre><a href="source.html#original-checkers-v24-py">Read Checkers_v24.py</a></div></details><details><summary>Revised capture and turn handling</summary><div class="excerpt"><pre tabindex="0"><code>
-    def apply(self, move):
-        if move not in self.legal_moves():
-            raise ValueError(&#x27;That move is not legal.&#x27;)
-        piece = self.board.pop(move.start)
-        if move.captured is not None:
-            del self.board[move.captured]
-        crowned = not piece.king and move.end[1] == (7 if piece.color == &#x27;White&#x27; else 0)
-        self.board[move.end] = Piece(piece.color, piece.king or crowned)
-        # American checkers ends the turn on crowning, even if a king could jump back.
-        if move.captured is not None and not crowned and self.candidates(move.end, True):
-            self.forced = move.end
-        else:
-            self.forced = None
-            self.turn = &#x27;Black&#x27; if self.turn == &#x27;White&#x27; else &#x27;White&#x27;</code></pre><a href="source.html#software-design-checkers-model-py">Read model.py</a></div></details><details><summary>Window resize regression test</summary><div class="excerpt"><pre tabindex="0"><code>    def test_footer_and_board_at_supported_sizes(self):
-        self.root.deiconify()
-        for width, height in [(960, 760), (720, 560)]:
-            with self.subTest(size=(width, height)):
-                self.root.geometry(f&quot;{width}x{height}&quot;)
-                self.root.update()
-                footer = next(widget for widget in self.root.winfo_children()
-                              if widget.winfo_class() == &quot;TLabel&quot;)
-                board = self.app.view
-                self.assertTrue(footer.winfo_ismapped())
-                self.assertLessEqual(board.winfo_y() + board.winfo_height(),
-                                     footer.winfo_y())
-                self.assertLessEqual(footer.winfo_y() + footer.winfo_height(),
-                                     self.root.winfo_height())
-                for square in [(0, 0), (7, 7), (2, 4)]:
-                    self.assertEqual(board.square_at(*board.center(square)), square)
-</code></pre><a href="source.html#software-design-tests-test-interface-py">Read test_interface.py</a></div></details></section><section class="refs section"><h2>References</h2><p>Gooden, P. (2026, July 26). <i>Final project milestone two: Modifying checker code</i> [Unpublished course assignment]. Southern New Hampshire University.</p></section></main>
-<footer><span>Phillip Gooden · CS 499 · December 2026</span><a href="https://github.com/ComputPhillip/cs499-eportfolio">GitHub repository</a></footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software design and engineering | Phillip Gooden</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <strong>Phillip Gooden · CS 499</strong>
+  <nav aria-label="Portfolio"><a href="index.html">Self-assessment</a> <a href="review.html">Code review</a> <a href="software.html" aria-current="page">Software design</a> <a href="algorithms.html">Algorithms</a> <a href="database.html">Databases</a> <a href="downloads.html">Files</a></nav>
+</header>
+<main id="main">
+  <h1>Software design and engineering</h1>
+  <p>I modified a Python checkers game for IT 450 in July 2026. I chose it for the capstone because I wanted to understand how the board highlights legal moves. In the original code, each tile stored the piece and drew it on screen. Testing a capture meant opening the game window.</p>
+<p>I moved the rules into a separate model. The old capture calculation returned a float that Python couldn’t use as a list index. Each move now records the captured square as two integers, so I can test exactly which piece disappears without opening a window.</p>
+<p>I also fixed a layout issue that hid the turn message when the window got smaller. I checked it at the minimum and default window sizes. All 15 tests passed.</p><h2>Code</h2><ul><li><a href="source.html#original-checkers-v24-py-L555">Original capture calculation</a></li><li><a href="source.html#software-design-checkers-model-py-L64">Revised move handling</a></li><li><a href="source.html#software-design-tests-test-interface-py-L39">Window size test</a></li></ul><p class="links"><a href="downloads/software-design.zip">Project (ZIP)</a><a href="Documents/Milestone_Two_Software_Design_Gooden.docx">Narrative (Word)</a></p>
+</main>
+</body>
+</html>
