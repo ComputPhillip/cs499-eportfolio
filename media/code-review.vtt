@@ -1,0 +1,244 @@
+WEBVTT
+
+00:00:00.140 --> 00:00:04.300
+Hi, my name is Phillip Gooden. This is my CS
+499 code review.
+
+00:00:04.300 --> 00:00:08.540
+My project is a Python checkers game from my
+class IT 450.
+
+00:00:08.540 --> 00:00:13.160
+I chose it because I'm interested in computer
+graphics and game development.
+
+00:00:13.160 --> 00:00:16.360
+I'm currently working on a game in Unreal
+Engine.
+
+00:00:16.360 --> 00:00:20.600
+I'll briefly review the original code, explain
+the problems I identified,
+
+00:00:20.600 --> 00:00:24.600
+and show the enhancements in software design,
+algorithms, and databases.
+
+00:00:24.600 --> 00:00:27.370
+These changes are mostly already implemented,
+
+00:00:27.370 --> 00:00:31.250
+so this is going to be more of a retrospective
+review.
+
+00:00:31.740 --> 00:00:36.450
+All right, in my checkers Python file, the
+original game
+
+00:00:36.450 --> 00:00:42.150
+supports standard and custom boards, human and
+computer play,
+
+00:00:42.150 --> 00:00:44.450
+text file saving and loading.
+
+00:00:44.450 --> 00:00:50.480
+The constructor creates the window, board, and
+controls.
+
+00:00:59.240 --> 00:01:00.880
+Okay.
+
+00:01:09.150 --> 00:01:13.720
+You can see here, seen here.
+
+00:01:13.720 --> 00:01:19.300
+The original computer uses rule-based filters
+
+00:01:19.300 --> 00:01:23.260
+and then randomly selects a remaining move.
+
+00:01:23.260 --> 00:01:26.790
+It doesn't search through the future
+responses.
+
+00:01:26.790 --> 00:01:29.150
+This is the older code.
+
+00:01:29.150 --> 00:01:32.420
+I also identified a few implementation
+problems.
+
+00:01:32.420 --> 00:01:39.530
+Game state and drawing were closely connected,
+which made isolated testing harder.
+
+00:01:39.610 --> 00:01:44.960
+The capture calculation uses division for a
+list index.
+
+00:01:44.960 --> 00:01:47.630
+This often fails in Python.
+
+00:01:47.630 --> 00:01:54.140
+The loader also clears the board before
+completing validation,
+
+00:01:54.140 --> 00:01:59.090
+so an invalid save can disrupt the current
+position.
+
+00:01:59.140 --> 00:02:01.040
+Let's go to our model.
+
+00:02:01.040 --> 00:02:05.340
+In our model file, the software design
+enhancements
+
+00:02:05.340 --> 00:02:11.550
+separate game rules, rendering, controller,
+opponent, and storage into different modules.
+
+00:02:11.550 --> 00:02:15.740
+The model can calculate legal moves without
+opening a graphics window,
+
+00:02:15.740 --> 00:02:17.880
+which makes testing a lot easier.
+
+00:02:17.880 --> 00:02:23.530
+It can be done, iterated a lot faster, without
+having to open the graphics window.
+
+00:02:23.530 --> 00:02:26.870
+It can be done, oftentimes, in the terminal.
+
+00:02:26.870 --> 00:02:32.850
+In the interface, selecting a movable piece
+highlights its legal destination.
+
+00:02:32.850 --> 00:02:37.220
+Moves are animated, and the board adjusts when
+the window is resized.
+
+00:02:37.220 --> 00:02:41.310
+That's some of the graphical enhancements that
+I made for users.
+
+00:02:41.310 --> 00:02:45.980
+Like I said, for my graphics focus,
+
+00:02:45.980 --> 00:02:50.140
+these changes help communicate what the player
+can do
+
+00:02:50.140 --> 00:02:54.500
+and make changes in the game state easier, a
+lot easier to follow.
+
+00:02:54.500 --> 00:02:57.050
+Let me go to our AI model.
+
+00:02:57.050 --> 00:03:01.870
+You can see our pruning method, minimax.
+
+00:03:02.300 --> 00:03:05.200
+Okay. All right.
+
+00:03:05.600 --> 00:03:10.880
+So the algorithm enhancements add minimax,
+
+00:03:10.880 --> 00:03:13.660
+which explores possible moves and responses.
+
+00:03:13.660 --> 00:03:17.610
+It evaluates the position from the starting
+player's perspective
+
+00:03:17.610 --> 00:03:21.900
+and assumes the opponent will also try to make
+a more favorable move.
+
+00:03:21.900 --> 00:03:24.830
+The alpha-beta pruning I showed you before
+
+00:03:24.830 --> 00:03:27.940
+skips search work that cannot improve the
+decision.
+
+00:03:27.940 --> 00:03:33.870
+Search depth counts completed turns, so forced
+multiple captures stay together.
+
+00:03:33.870 --> 00:03:38.620
+In the opening benchmark at depth four, this
+is from our testing,
+
+00:03:38.620 --> 00:03:43.810
+pruning reduces the visited positions from
+1,828 to 459
+
+00:03:43.810 --> 00:03:46.700
+while returning the same move and score.
+
+00:03:46.700 --> 00:03:51.070
+So that demonstrates reduced work on this test
+position,
+
+00:03:51.070 --> 00:03:57.870
+rather than proving better performance in
+every situation.
+
+00:03:57.870 --> 00:04:02.150
+So this is our database that we moved to.
+
+00:04:02.150 --> 00:04:06.740
+The database enhancements add a SQL library of
+named positions.
+
+00:04:06.740 --> 00:04:08.650
+One table stores game information
+
+00:04:08.650 --> 00:04:11.800
+while another stores pieces associated with
+each game.
+
+00:04:11.800 --> 00:04:16.950
+The interface supports saving, loading,
+replacing, and deleting positions.
+
+00:04:16.950 --> 00:04:23.630
+Database constraints prevent certain invalid
+records,
+
+00:04:23.630 --> 00:04:32.620
+and queries keep user-entered names separate
+from SQL commands.
+
+00:04:32.620 --> 00:04:37.700
+Transactions keep the game information and
+piece records together.
+
+00:04:37.700 --> 00:04:44.580
+A failure-path test checks that a failed
+replacement preserves the previous save.
+
+00:04:44.580 --> 00:04:50.900
+This stores board snapshots and not a complete
+move history, obviously.
+
+00:04:51.600 --> 00:04:57.980
+So in conclusion, these enhancements connect
+to the five course outcomes.
+
+00:04:57.980 --> 00:05:05.860
+Clear modules and repeated tests give other
+reviewers a basis for collaboration.
+
+00:05:06.050 --> 00:05:10.520
+The interface, narratives, and the video
+support visual,
+
+00:05:10.520 --> 00:05:14.260
+written, and oral communication, obviously.
+
